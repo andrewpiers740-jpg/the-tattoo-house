@@ -1,0 +1,28 @@
+# The Tattoo House — Agent Knowledge Base
+
+## Overview
+- Name: The Tattoo House
+- Tagline: Bundaberg's Premier Appointment-Only Tattoo & Piercing Studio — Mobile Australia-Wide
+- Location: 75 Bourbong St, Bundaberg, QLD, Australia, 4670
+- ABN: 60 956 129 090 (Verified via ABR Registry)
+- Contact: book@thetattoohouse.com | 0489 980 653
+- Operating Model: Strictly appointment-only (no walk-ins). $300 AUD booking deposit required.
+
+## Core Services & Pages
+- Homepage: https://thetattoohouse.com/
+- Tattoo Services Style Hub: https://thetattoohouse.com/tattoo-services/
+- Piercing Services Hub: https://thetattoohouse.com/piercing-services/
+- Dedicated Style Details: https://thetattoohouse.com/services/[slug]/ (e.g. fine-line-tattoo, black-and-grey-tattoo, realism-tattoo, japanese-tattoo, ear-lobe-piercing)
+- Selected Portfolio Work: https://thetattoohouse.com/work/
+- Resident Artists (Sami Grace Atkins, Mikaela Atkins, Shannon Cooney): https://thetattoohouse.com/artists/
+- Studio & Mobile Australia-Wide: https://thetattoohouse.com/studio-mobile/
+- FAQ Knowledge Base: https://thetattoohouse.com/faq/
+- Aftercare & Healing Guide: https://thetattoohouse.com/aftercare-guide/
+- Editorial Blog: https://thetattoohouse.com/blog/
+- Gift Vouchers: https://thetattoohouse.com/gift-cards/
+- Tour Dates: https://thetattoohouse.com/tour-dates/
+- About The Studio: https://thetattoohouse.com/about/
+- Contact Us Portal: https://thetattoohouse.com/contact/
+- Privacy Policy: https://thetattoohouse.com/privacy/
+- Terms & Conditions: https://thetattoohouse.com/terms/
+- Secure Booking Gateway: https://thetattoohouse.com/booking/

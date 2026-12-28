@@ -1,0 +1,6 @@
+{
+  "name": "The Tattoo House",
+  "description": "Professional Tattoo Studio & Premium Supply Store in Bundaberg, QLD",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
