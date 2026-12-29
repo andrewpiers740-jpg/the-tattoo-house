@@ -56,10 +56,10 @@ function PaymentDetailsContent() {
               <div className="flex justify-between items-center bg-zinc-900 p-3 rounded border border-zinc-800">
                 <div>
                   <span className="text-zinc-500 block text-xs">PayID (Email / Phone)</span>
-                  <span className="text-white">book@thetattoohouse.com</span>
+                  <span className="text-white">{SITE.email}</span>
                 </div>
                 <button 
-                  onClick={() => copyToClipboard('book@thetattoohouse.com', 'payid')}
+                  onClick={() => copyToClipboard(SITE.email, 'payid')}
                   className="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 px-3 py-1 rounded text-xs transition"
                 >
                   {copiedField === 'payid' ? 'Copied!' : 'Copy'}

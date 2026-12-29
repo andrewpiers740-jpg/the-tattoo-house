@@ -1,12 +1,41 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { BLOG_POSTS, SITE } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { Calendar, User, ArrowLeft, Calendar as CalendarIcon } from 'lucide-react';
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
+
+  if (!post) {
+    return buildMetadata({
+      title: 'Article Not Found | The Tattoo House',
+      description: 'The requested article could not be found at The Tattoo House.',
+      path: `/blog/${slug}/`,
+      noIndex: true,
+    });
+  }
+
+  const baseTitle = post.title.split(':')[0].trim();
+  const titleCandidate = `${baseTitle} | The Tattoo House`;
+  const title =
+    titleCandidate.length <= 60 ? titleCandidate : `${baseTitle.slice(0, 42).trim()}... | The Tattoo House`;
+  const description =
+    post.excerpt.length > 158 ? `${post.excerpt.slice(0, 155).trim()}...` : post.excerpt;
+
+  return buildMetadata({
+    title,
+    description,
+    path: `/blog/${post.slug}/`,
+    type: 'article',
+  });
 }
 
 export default async function BlogPostPage({ params }) {
@@ -31,7 +60,7 @@ export default async function BlogPostPage({ params }) {
       "name": SITE.name,
       "logo": {
         "@type": "ImageObject",
-        "url": `${process.env.APP_URL || 'https://thetattoohouse.com'}${SITE.logo}`
+        "url": `${SITE_URL}${SITE.logo}`
       }
     },
     "datePublished": post.date
@@ -45,19 +74,19 @@ export default async function BlogPostPage({ params }) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": process.env.APP_URL || 'https://thetattoohouse.com'
+        "item": `${SITE_URL}/`
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": `${process.env.APP_URL || 'https://thetattoohouse.com'}/blog/`
+        "item": `${SITE_URL}/blog/`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": post.title,
-        "item": `${process.env.APP_URL || 'https://thetattoohouse.com'}/blog/${post.slug}/`
+        "item": `${SITE_URL}/blog/${post.slug}/`
       }
     ]
   };

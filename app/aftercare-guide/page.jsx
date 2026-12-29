@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { ShieldCheck, Calendar, Check, X, Sparkles } from 'lucide-react';
+
+export const metadata = buildMetadata({
+  title: 'Tattoo & Piercing Aftercare Guide | The Tattoo House',
+  description:
+    'Follow our step-by-step tattoo & piercing aftercare timeline for flawless healing. Expert guidance from The Tattoo House Bundaberg & mobile Australia.',
+  path: '/aftercare-guide/',
+});
 
 export default function AftercareGuidePage() {
   const howToSchema = {
@@ -31,8 +39,8 @@ export default function AftercareGuidePage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thetattoohouse.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Aftercare Guide", "item": "https://thetattoohouse.com/aftercare-guide/" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
+      { "@type": "ListItem", "position": 2, "name": "Aftercare Guide", "item": `${SITE_URL}/aftercare-guide/` }
     ]
   };
 

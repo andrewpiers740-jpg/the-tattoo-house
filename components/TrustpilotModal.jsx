@@ -39,7 +39,7 @@ export default function TrustpilotModal({ isOpen, onClose, selectedReview = null
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       <div 
         className="bg-[#12141A] border border-white/10 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col text-white shadow-2xl relative overflow-hidden"
         onClick={(e) => e.stopPropagation()}

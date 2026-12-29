@@ -1,34 +1,51 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { PIERCING_DETAILED_SERVICES, PIERCING_PRICE_MENU, SITE } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { ArrowRight, ShieldCheck, Sparkles, Gem, Clock, Award, CheckCircle2, ChevronRight } from 'lucide-react';
 
-export const metadata = {
-  title: 'Piercing Services & Implant Titanium Curation | The Tattoo House Bundaberg',
-  description: 'Professional body piercing utilizing ASTM F136 implant-grade titanium, sterile single-use needles, and autoclave hygiene. Bundaberg QLD & mobile Australia-wide. Strictly appointment-only.',
-  openGraph: {
-    title: 'Piercing Services & Implant Titanium Curation | The Tattoo House',
-    description: 'Implant-grade sterile body piercing and custom ear curation at The Tattoo House in Bundaberg QLD & mobile Australia-wide. Strictly appointment-only.',
-    url: 'https://thetattoohouse.com/piercing-services/'
-  }
-};
+export const metadata = buildMetadata({
+  title: 'Piercing Services & Pricing | The Tattoo House Bundaberg',
+  description:
+    'Transparent piercing menu & ASTM F136 implant titanium body piercing in Bundaberg QLD & mobile Australia-wide. Single-use needles, appointment-only.',
+  path: '/piercing-services/',
+  image: '/images/piercing_curated_ear.jpg',
+});
 
 export default function PiercingServicesPage() {
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://thetattoohouse.com/'
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${SITE_URL}/`
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Piercing Services',
+            item: `${SITE_URL}/piercing-services/`
+          }
+        ]
       },
       {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Piercing Services',
-        item: 'https://thetattoohouse.com/piercing-services/'
+        '@type': 'TattooParlor',
+        '@id': `${SITE_URL}/#organization`,
+        name: SITE.name,
+        url: `${SITE_URL}/`,
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: String(SITE.rating),
+          bestRating: '5',
+          worstRating: '1',
+          ratingCount: String(SITE.reviewCount),
+          reviewCount: String(SITE.reviewCount),
+        }
       }
     ]
   };

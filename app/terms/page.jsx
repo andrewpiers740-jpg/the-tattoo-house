@@ -1,5 +1,13 @@
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
+  title: 'Terms & Conditions | The Tattoo House Bundaberg Studio',
+  description:
+    'Review appointment-only policies, $300 AUD deposits, 48-hour rescheduling, Queensland 18+ tattoo ID laws & mobile terms at The Tattoo House.',
+  path: '/terms/',
+});
 
 export default function TermsPage() {
   return (

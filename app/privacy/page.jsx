@@ -1,5 +1,13 @@
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
+  title: 'Privacy Policy | The Tattoo House Bundaberg & Australia',
+  description:
+    'Read how The Tattoo House protects your personal and booking data under the Australian Privacy Act 1988 (Cth) across studio and mobile sessions.',
+  path: '/privacy/',
+});
 
 export default function PrivacyPage() {
   return (

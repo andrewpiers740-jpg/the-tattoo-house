@@ -1,6 +1,15 @@
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
+import { getMerchantReturnPolicySchema } from '@/lib/schema';
 import { Gift, Check, Calendar, ArrowRight, ShieldCheck } from 'lucide-react';
+
+export const metadata = buildMetadata({
+  title: 'Digital Gift Vouchers ($300–$1000) | The Tattoo House',
+  description:
+    'Order digital or physical gift vouchers for tattoo & piercing sessions at The Tattoo House Bundaberg QLD or Australia-wide mobile visits. Valid 3 years.',
+  path: '/gift-cards/',
+});
 
 export default function GiftCardsPage() {
   const tiers = [
@@ -13,8 +22,8 @@ export default function GiftCardsPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thetattoohouse.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Gift Vouchers", "item": "https://thetattoohouse.com/gift-cards/" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
+      { "@type": "ListItem", "position": 2, "name": "Gift Vouchers", "item": `${SITE_URL}/gift-cards/` }
     ]
   };
 
@@ -35,10 +44,16 @@ export default function GiftCardsPage() {
     ]
   };
 
+  const returnPolicySchema = {
+    "@context": "https://schema.org",
+    ...getMerchantReturnPolicySchema(),
+  };
+
   return (
     <div className="bg-[#0B0C10] text-white min-h-screen py-16 px-4 sm:px-6 lg:px-8 selection:bg-[#F5C542] selection:text-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(returnPolicySchema) }} />
 
       <div className="max-w-7xl mx-auto space-y-16">
         

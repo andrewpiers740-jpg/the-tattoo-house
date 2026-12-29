@@ -1,34 +1,51 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { TATTOO_STYLES, SITE } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { ArrowRight, Compass, Sparkles, Layers, ShieldCheck, Clock } from 'lucide-react';
 
-export const metadata = {
-  title: 'Tattoo Services & Specialty Styles | The Tattoo House Bundaberg',
-  description: 'Explore 14 specialty tattoo styles at The Tattoo House in Bundaberg QLD & mobile Australia-wide. From fine line & realism to Japanese Irezumi and custom design. Strictly appointment-only.',
-  openGraph: {
-    title: 'Tattoo Services & Specialty Styles | The Tattoo House',
-    description: 'Explore 14 specialty tattoo styles at The Tattoo House. Strictly appointment-only tattoo artistry in Bundaberg QLD & mobile Australia-wide.',
-    url: 'https://thetattoohouse.com/tattoo-services/'
-  }
-};
+export const metadata = buildMetadata({
+  title: 'Tattoo Services & 14 Styles | The Tattoo House Bundaberg',
+  description:
+    'Explore 14 custom tattoo styles at The Tattoo House in Bundaberg QLD & mobile Australia-wide. Strictly appointment-only with licensed QLD artists.',
+  path: '/tattoo-services/',
+  image: '/images/tattoo_realism_portrait.jpg',
+});
 
 export default function TattooServicesPage() {
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://thetattoohouse.com/'
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${SITE_URL}/`
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Tattoo Services',
+            item: `${SITE_URL}/tattoo-services/`
+          }
+        ]
       },
       {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Tattoo Services',
-        item: 'https://thetattoohouse.com/tattoo-services/'
+        '@type': 'TattooParlor',
+        '@id': `${SITE_URL}/#organization`,
+        name: SITE.name,
+        url: `${SITE_URL}/`,
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: String(SITE.rating),
+          bestRating: '5',
+          worstRating: '1',
+          ratingCount: String(SITE.reviewCount),
+          reviewCount: String(SITE.reviewCount),
+        }
       }
     ]
   };

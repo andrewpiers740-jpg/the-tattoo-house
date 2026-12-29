@@ -51,7 +51,7 @@ export default function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, on
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
+    <div className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex justify-end">
       <div className="w-full max-w-md bg-zinc-950 border-l border-zinc-800 text-white h-full flex flex-col shadow-2xl">
         
         {/* Header */}

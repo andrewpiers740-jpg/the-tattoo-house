@@ -35,7 +35,7 @@ export function lightEmailShell({ title, subtitle, content }) {
     </div>
     <div class="footer">
       <p>&copy; ${new Date().getFullYear()} ${SITE.name} &bull; ${SITE.address}</p>
-      <p>${SITE.reply.dispatchLogisticsLine}</p>
+      <p>${SITE.reply.dispatchLogisticsLine} &bull; <a href="mailto:${SITE.email}" style="color: #52525b;">${SITE.email}</a></p>
     </div>
   </div>
 </body>

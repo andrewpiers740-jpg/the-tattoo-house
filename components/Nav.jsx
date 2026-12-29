@@ -9,6 +9,7 @@ export default function Nav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [artistsDropdown, setArtistsDropdown] = useState(false);
+  const [aftercareDropdown, setAftercareDropdown] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-[#000000] border-b border-white/10 text-white">
@@ -79,7 +80,7 @@ export default function Nav() {
                 {ARTISTS.map(a => (
                   <Link 
                     key={a.id}
-                    href="/artists/" 
+                    href={`/artists/${a.slug}/`}
                     onClick={() => setArtistsDropdown(false)}
                     className="block px-4 py-2 text-xs text-zinc-300 hover:text-black hover:bg-[#F5C542] transition"
                   >
@@ -101,7 +102,52 @@ export default function Nav() {
           <Link href="/gift-cards/" className="hover:text-[#F5C542] transition whitespace-nowrap">Gift Vouchers</Link>
           <Link href="/about/" className="hover:text-[#F5C542] transition whitespace-nowrap">The Studio</Link>
           <Link href="/faq/" className="hover:text-[#F5C542] transition whitespace-nowrap">FAQs</Link>
-          <Link href="/aftercare-guide/" className="hover:text-[#F5C542] transition whitespace-nowrap">Aftercare</Link>
+
+          {/* Aftercare & Guides Dropdown */}
+          <div
+            className="relative py-8"
+            onMouseEnter={() => setAftercareDropdown(true)}
+            onMouseLeave={() => setAftercareDropdown(false)}
+          >
+            <button className="flex items-center gap-1 hover:text-[#F5C542] transition whitespace-nowrap">
+              <span>Aftercare</span>
+              <ChevronDown className="w-3.5 h-3.5" />
+            </button>
+            {aftercareDropdown && (
+              <div className="absolute top-18 left-0 w-64 bg-[#12141A] border border-white/10 rounded-xl shadow-2xl py-2 space-y-1">
+                <Link
+                  href="/aftercare-guide/"
+                  onClick={() => setAftercareDropdown(false)}
+                  className="block px-4 py-2.5 text-xs text-zinc-300 hover:text-black hover:bg-[#F5C542] transition"
+                >
+                  Aftercare Guide
+                </Link>
+                <Link
+                  href="/preparing-for-your-appointment/"
+                  onClick={() => setAftercareDropdown(false)}
+                  className="block px-4 py-2.5 text-xs text-zinc-300 hover:text-black hover:bg-[#F5C542] transition"
+                >
+                  Preparing for Your Appointment
+                </Link>
+                <Link
+                  href="/your-first-tattoo/"
+                  onClick={() => setAftercareDropdown(false)}
+                  className="block px-4 py-2.5 text-xs text-zinc-300 hover:text-black hover:bg-[#F5C542] transition"
+                >
+                  Your First Tattoo Guide
+                </Link>
+                <div className="border-t border-white/10 my-1" />
+                <Link
+                  href="/refund-policy/"
+                  onClick={() => setAftercareDropdown(false)}
+                  className="block px-4 py-2.5 text-xs text-[#F5C542] font-bold hover:bg-[#F5C542] hover:text-black transition"
+                >
+                  Refund &amp; Cancellation Policy
+                </Link>
+              </div>
+            )}
+          </div>
+
           <Link href="/blog/" className="hover:text-[#F5C542] transition whitespace-nowrap">Blog</Link>
         </nav>
 
@@ -144,14 +190,21 @@ export default function Nav() {
           <div className="space-y-2 pb-3 border-b border-white/10">
             <span className="text-zinc-500 text-[10px] block">Artists</span>
             {ARTISTS.map(a => (
-              <Link key={a.id} onClick={() => setMobileMenuOpen(false)} href="/artists/" className="block pl-3 text-zinc-300 hover:text-[#F5C542] py-1">{a.name}</Link>
+              <Link key={a.id} onClick={() => setMobileMenuOpen(false)} href={`/artists/${a.slug}/`} className="block pl-3 text-zinc-300 hover:text-[#F5C542] py-1">{a.name}</Link>
             ))}
+            <Link onClick={() => setMobileMenuOpen(false)} href="/artists/" className="block pl-3 text-[#F5C542] hover:text-white py-1">All Artists &rarr;</Link>
           </div>
 
           <Link onClick={() => setMobileMenuOpen(false)} href="/gift-cards/" className="block py-2 text-zinc-300 hover:text-[#F5C542]">Gift Vouchers</Link>
           <Link onClick={() => setMobileMenuOpen(false)} href="/about/" className="block py-2 text-zinc-300 hover:text-[#F5C542]">The Studio</Link>
           <Link onClick={() => setMobileMenuOpen(false)} href="/faq/" className="block py-2 text-zinc-300 hover:text-[#F5C542]">FAQs</Link>
-          <Link onClick={() => setMobileMenuOpen(false)} href="/aftercare-guide/" className="block py-2 text-zinc-300 hover:text-[#F5C542]">Aftercare Guide</Link>
+          <div className="space-y-2 py-2 border-y border-white/10">
+            <span className="text-zinc-500 text-[10px] block">Guides &amp; Aftercare</span>
+            <Link onClick={() => setMobileMenuOpen(false)} href="/aftercare-guide/" className="block pl-3 text-zinc-300 hover:text-[#F5C542] py-1">Aftercare Guide</Link>
+            <Link onClick={() => setMobileMenuOpen(false)} href="/preparing-for-your-appointment/" className="block pl-3 text-zinc-300 hover:text-[#F5C542] py-1">Preparing for Your Appointment</Link>
+            <Link onClick={() => setMobileMenuOpen(false)} href="/your-first-tattoo/" className="block pl-3 text-zinc-300 hover:text-[#F5C542] py-1">Your First Tattoo Guide</Link>
+            <Link onClick={() => setMobileMenuOpen(false)} href="/refund-policy/" className="block pl-3 text-[#F5C542] hover:text-white py-1">Refund &amp; Cancellation Policy</Link>
+          </div>
           <Link onClick={() => setMobileMenuOpen(false)} href="/blog/" className="block py-2 text-zinc-300 hover:text-[#F5C542]">Editorial Blog</Link>
           
           <div className="pt-4 border-t border-white/10 flex flex-col gap-3">

@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ALL_DETAILED_SERVICES, getServiceBySlug, SITE } from '@/src/config/site';
+import { ALL_DETAILED_SERVICES, ARTISTS, getServiceBySlug, SITE } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
+import { getMerchantReturnPolicySchema, getAggregateRatingSchema } from '@/lib/schema';
 import TrustpilotStars from '@/components/TrustpilotStars';
 import ServiceGalleryLightbox from '@/components/ServiceGalleryLightbox';
 import {
@@ -29,37 +31,26 @@ export async function generateMetadata({ params }) {
   const service = getServiceBySlug(slug);
 
   if (!service) {
-    return {
+    return buildMetadata({
       title: 'Service Not Found | The Tattoo House',
-      description: 'The requested service was not found at The Tattoo House.'
-    };
+      description: 'The requested service was not found at The Tattoo House.',
+      path: `/services/${slug}/`,
+      noIndex: true,
+    });
   }
 
-  const categoryName = service.category === 'Piercing' ? 'Piercing' : 'Tattoo';
-  const pageTitle = `${service.styleTitle || service.name} in Bundaberg & Australia-Wide | The Tattoo House`;
-  const metaDesc = `${service.heroSubtitle || service.shortDesc} Strictly appointment-only at The Tattoo House (75 Bourbong St, Bundaberg QLD & mobile Australia-wide).`;
+  const candidateTitle = `${service.name} | The Tattoo House Bundaberg`;
+  const pageTitle =
+    candidateTitle.length <= 60 ? candidateTitle : `${service.name} | The Tattoo House`;
+  const rawDesc = `${service.shortDesc} Appointment-only at The Tattoo House, Bundaberg QLD & mobile Australia-wide.`;
+  const metaDesc = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trim()}...` : rawDesc;
 
-  return {
+  return buildMetadata({
     title: pageTitle,
     description: metaDesc,
-    alternates: {
-      canonical: `https://thetattoohouse.com/services/${service.slug}/`
-    },
-    openGraph: {
-      title: pageTitle,
-      description: metaDesc,
-      url: `https://thetattoohouse.com/services/${service.slug}/`,
-      type: 'website',
-      images: [
-        {
-          url: service.coverImage || '/images/studio_luxury_interior.jpg',
-          width: 1200,
-          height: 630,
-          alt: `${service.name} at The Tattoo House`
-        }
-      ]
-    }
-  };
+    path: `/services/${service.slug}/`,
+    image: service.coverImage || '/images/studio_luxury_interior.jpg',
+  });
 }
 
 export default async function ServiceDetailPage({ params }) {
@@ -86,19 +77,19 @@ export default async function ServiceDetailPage({ params }) {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://thetattoohouse.com/'
+            item: `${SITE_URL}/`
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: parentHubLabel,
-            item: `https://thetattoohouse.com${parentHubHref}`
+            item: `${SITE_URL}${parentHubHref}`
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: service.name,
-            item: `https://thetattoohouse.com/services/${service.slug}/`
+            item: `${SITE_URL}/services/${service.slug}/`
           }
         ]
       },
@@ -107,6 +98,7 @@ export default async function ServiceDetailPage({ params }) {
         name: `${service.name} (${parentHubLabel})`,
         provider: {
           '@type': 'TattooParlor',
+          '@id': `${SITE_URL}/#organization`,
           name: SITE.name,
           telephone: SITE.phone,
           address: {
@@ -116,7 +108,8 @@ export default async function ServiceDetailPage({ params }) {
             addressRegion: 'QLD',
             postalCode: '4670',
             addressCountry: 'AU'
-          }
+          },
+          aggregateRating: getAggregateRatingSchema()
         },
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Queensland' },
@@ -128,7 +121,8 @@ export default async function ServiceDetailPage({ params }) {
           price: service.priceFrom,
           priceCurrency: 'AUD',
           availability: 'https://schema.org/InStock',
-          validFrom: '2026-01-01'
+          validFrom: '2026-01-01',
+          hasMerchantReturnPolicy: getMerchantReturnPolicySchema()
         }
       }
     ]
@@ -403,7 +397,21 @@ export default async function ServiceDetailPage({ params }) {
 
                 <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
                   <div className="text-[11px] text-zinc-400">
-                    Lead: <span className="text-white font-medium">{type.artist}</span>
+                    Lead:{' '}
+                    {(() => {
+                      const artistSlug =
+                        type.artistSlug || ARTISTS.find((a) => a.name === type.artist)?.slug;
+                      return artistSlug ? (
+                        <Link
+                          href={`/artists/${artistSlug}/`}
+                          className="text-white font-medium hover:text-[#F5C542] underline-offset-2 hover:underline transition"
+                        >
+                          {type.artist}
+                        </Link>
+                      ) : (
+                        <span className="text-white font-medium">{type.artist}</span>
+                      );
+                    })()}
                   </div>
                   <Link
                     href={`/booking/?service=${encodeURIComponent(service.name)}&type=${encodeURIComponent(type.title)}`}

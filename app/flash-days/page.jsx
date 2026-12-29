@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
+  title: 'Flash Days & Pre-Drawn Tattoo Art | The Tattoo House',
+  description:
+    'Browse exclusive pre-drawn tattoo flash sheets ready to claim at The Tattoo House, 75 Bourbong St Bundaberg QLD. Appointment-only bookings.',
+  path: '/flash-days/',
+});
 
 export default function FlashDaysPage() {
   const flashPieces = [

@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import { BLOG_POSTS, SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
 import { BookOpen, Calendar, User, ArrowRight } from 'lucide-react';
+
+export const metadata = buildMetadata({
+  title: 'Tattoo & Piercing Journal & Guides | The Tattoo House',
+  description:
+    'Read expert tattoo preparation guides, aftercare timelines, style comparisons & mobile touring insights from The Tattoo House Bundaberg artists.',
+  path: '/blog/',
+});
 
 export default function BlogIndexPage() {
   return (

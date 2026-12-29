@@ -3,7 +3,10 @@ export const SITE = {
   tagline: "Bundaberg's Premier Appointment-Only Tattoo & Piercing Studio — Mobile Australia-Wide",
   domain: "thetattoohouse.com",
   logo: "/assets/aistudio/the_tattoo_house_logo_5412cadc.jpg",
-  email: "book@thetattoohouse.com",
+  email: "booking@thetattoohouse.com",
+  contactemail: "booking@thetattoohouse.com",
+  orderemail: "booking@thetattoohouse.com",
+  bookingemail: "booking@thetattoohouse.com",
   phone: "0489 980 653",
   address: "75 Bourbong St, Bundaberg, QLD, Australia, 4670",
   abn: "60 956 129 090",
@@ -21,7 +24,7 @@ export const SITE = {
   tawkId: "default",
   foundingYear: "2022",
   rating: 4.9,
-  reviewCount: 412,
+  reviewCount: 425,
   reply: {
     brand: {
       primary: "#F5C542",
@@ -293,5 +296,376 @@ export const EXPANDED_FAQS = [
     a: "All consultations are handled directly via our booking portal or WhatsApp (0489 980 653) to ensure a permanent written record of your design details."
   }
 ];
+
+export const STUDIO_GUIDE_LINKS = [
+  { label: 'Your First Tattoo Guide', href: '/your-first-tattoo/' },
+  { label: 'Preparing for Your Appointment', href: '/preparing-for-your-appointment/' },
+  { label: 'Aftercare & Healing Guide', href: '/aftercare-guide/' },
+  { label: 'Refund & Cancellation Policy', href: '/refund-policy/' },
+];
+
+export const BOOKING_SERVICE_CATEGORIES = [
+  {
+    id: 'tattoo',
+    title: 'Tattoo Styles',
+    group: 'tattoo',
+    items: [
+      {
+        label: 'Black & Grey Realism',
+        slug: 'black-and-grey-realism',
+        aliases: ['black-and-grey-tattoo', 'black-grey-realism', 'black & grey', 'black and grey']
+      },
+      {
+        label: 'Fine-Line Realism',
+        slug: 'fine-line-realism',
+        aliases: ['fine-line-tattoo', 'fine-line', 'fine line', 'fine line & micro-tattoos']
+      },
+      {
+        label: 'Custom Tattoo Design',
+        slug: 'custom-tattoo-design',
+        aliases: ['custom-design-tattoo', 'custom-design', 'custom design', 'custom tattoo design & illustration']
+      },
+      {
+        label: 'Colour Realism & Neotraditional',
+        slug: 'colour-realism-neotraditional',
+        aliases: ['colour-tattoo', 'colour-realism', 'colour', 'color']
+      },
+      {
+        label: 'American Traditional',
+        slug: 'american-traditional',
+        aliases: ['traditional-tattoo', 'traditional']
+      },
+      {
+        label: 'Japanese Traditional (Irezumi)',
+        slug: 'japanese-traditional-irezumi',
+        aliases: ['japanese-tattoo', 'japanese-irezumi', 'japanese', 'irezumi']
+      },
+      {
+        label: 'Oriental',
+        slug: 'oriental',
+        aliases: ['oriental-tattoo', 'asian fusion']
+      },
+      {
+        label: 'Blackwork / Dotwork / Geometric',
+        slug: 'blackwork-dotwork-geometric',
+        aliases: ['blackwork-geometric', 'blackwork', 'dotwork', 'geometric']
+      },
+      {
+        label: 'Tribal & Cultural',
+        slug: 'tribal-cultural',
+        aliases: ['tribal', 'tribal & cultural artistry']
+      },
+      {
+        label: 'Watercolour & Illustrative',
+        slug: 'watercolour-illustrative',
+        aliases: ['illustrative-tattoo', 'illustrative', 'watercolour', 'watercolour & illustrative art']
+      },
+      {
+        label: 'Australiana',
+        slug: 'australiana',
+        aliases: ['australiana native flora & fauna']
+      },
+      {
+        label: 'Lettering & Script',
+        slug: 'lettering-script',
+        aliases: ['lettering-tattoo', 'lettering', 'script']
+      },
+      {
+        label: 'Anime & Pop Culture',
+        slug: 'anime-pop-culture',
+        aliases: ['anime-pop-culture-tattoo', 'anime']
+      },
+      {
+        label: 'Portraits',
+        slug: 'portraits',
+        aliases: ['portrait-tattoo', 'portrait']
+      },
+      {
+        label: 'Microrealism',
+        slug: 'microrealism',
+        aliases: ['microrealism-tattoo']
+      },
+      {
+        label: 'Cover-Ups & Reworks',
+        slug: 'cover-ups-reworks',
+        aliases: ['cover-ups-reworks-tattoo', 'cover-ups', 'cover up', 'rework']
+      },
+      {
+        label: 'Scar Camouflage / Trauma Cover-Ups',
+        slug: 'scar-camouflage-trauma-cover-ups',
+        aliases: ['scar-camouflage', 'scar camouflage & trauma cover-ups']
+      },
+      {
+        label: 'Gap Fillers & Flow Planning',
+        slug: 'gap-fillers-flow-planning',
+        aliases: ['gap-fillers', 'gap filler']
+      },
+      {
+        label: 'Full-Day Sleeves & Backpieces',
+        slug: 'full-day-sleeves-backpieces',
+        aliases: ['full-day-sleeves', 'full-day sleeves & large-scale flow', 'sleeve', 'backpiece']
+      },
+      {
+        label: 'Cosmetic Tattooing / PMU',
+        slug: 'cosmetic-tattooing-pmu',
+        aliases: ['cosmetic-pmu', 'cosmetic tattooing & pmu', 'pmu']
+      },
+      {
+        label: 'Touch-Ups',
+        slug: 'touch-ups',
+        aliases: ['tattoo touch-ups & refresh', 'touch up']
+      },
+      {
+        label: 'Flash Days',
+        slug: 'flash-days',
+        aliases: ['flash days & custom walk-ins', 'flash design', 'flash']
+      }
+    ]
+  },
+  {
+    id: 'piercing',
+    title: 'Piercing Services',
+    group: 'piercing',
+    items: [
+      {
+        label: 'Needle-Free Piercing ($45+ — Two Lobes / Double Operator)',
+        slug: 'needle-free-piercing',
+        aliases: ['needle-free', 'needle free'],
+        defaultPlacement: '1st Lobe'
+      },
+      {
+        label: 'Standard Needle — Ear Lobes ($45)',
+        slug: 'standard-needle-ear-lobes',
+        aliases: ['standard-needle', 'ear-lobe-piercing', 'ear lobe piercing', 'ear-lobe', 'ear lobe piercing (single / pair)'],
+        defaultPlacement: '1st Lobe'
+      },
+      {
+        label: 'Advanced Ear & Body Piercing ($45)',
+        slug: 'advanced-ear-body-piercing',
+        aliases: [
+          'advanced-ear-body',
+          'body & ear piercing',
+          'helix-cartilage-piercing',
+          'helix & cartilage',
+          'helix & cartilage piercing',
+          'conch-piercing',
+          'conch piercing',
+          'conch piercing (inner / outer)',
+          'daith-piercing',
+          'daith piercing',
+          'tragus-piercing',
+          'tragus piercing',
+          'rook-snug',
+          'rook & snug piercing',
+          'septum-piercing',
+          'septum piercing',
+          'nostril-piercing',
+          'nostril piercing',
+          'nostril piercing (single / double)',
+          'eyebrow-bridge',
+          'eyebrow & bridge piercing',
+          'lip-monroe-medusa',
+          'lip, monroe, medusa & labret',
+          'tongue-piercing',
+          'tongue piercing',
+          'navel-piercing',
+          'navel / belly button',
+          'navel / belly button piercing'
+        ],
+        defaultPlacement: 'Helix'
+      },
+      {
+        label: 'Specialised Ear & Body Piercing ($55+)',
+        slug: 'specialised-ear-body-piercing',
+        aliases: [
+          'specialised-ear-body',
+          'microdermal-surface-piercing',
+          'microdermal & surface',
+          'microdermal & surface piercing',
+          'surface-dermal',
+          'industrial-piercing',
+          'industrial / scaffolding piercing',
+          'nipple-piercing',
+          'nipple piercing (single / pair)'
+        ],
+        defaultPlacement: 'Industrial'
+      },
+      {
+        label: 'Jewellery Styling & Downsizing',
+        slug: 'jewellery-styling-downsizing',
+        aliases: ['jewellery styling', 'downsizing'],
+        defaultPlacement: 'Helix'
+      }
+    ]
+  }
+];
+
+export const BOOKING_PLACEMENTS = [
+  {
+    id: 'tattoo-placements',
+    title: 'Tattoo Placements',
+    group: 'tattoo',
+    items: [
+      'Forearm / Inner Arm',
+      'Outer Bicep / Shoulder',
+      'Full Sleeve / Half Sleeve',
+      'Wrist / Hand / Fingers',
+      'Chest / Sternum',
+      'Ribs / Side Torso',
+      'Stomach / Abdomen',
+      'Upper Back / Shoulder Blade',
+      'Lower Back / Full Back',
+      'Neck / Behind the Ear',
+      'Thigh / Leg',
+      'Calf / Shin',
+      'Ankle / Foot',
+      'Other / Custom Placement'
+    ]
+  },
+  {
+    id: 'piercing-ear',
+    title: 'Ear',
+    group: 'piercing',
+    items: [
+      '1st Lobe',
+      '2nd Lobe',
+      '3rd Lobe',
+      'Stacked Lobe',
+      'Transverse Lobe',
+      'Lobe Large Gauge',
+      'Helix',
+      'Forward Helix',
+      'Conch',
+      'Outer Conch',
+      'Tragus',
+      'Anti-Tragus',
+      'Daith',
+      'Rook',
+      'Snug',
+      'Industrial'
+    ]
+  },
+  {
+    id: 'piercing-nose-face',
+    title: 'Nose & Face',
+    group: 'piercing',
+    items: ['Nostril', 'Septum', 'Bridge', 'Eyebrow', 'Cheek', 'Dahlia']
+  },
+  {
+    id: 'piercing-lip-oral',
+    title: 'Lip & Oral',
+    group: 'piercing',
+    items: [
+      'Labret',
+      'Vertical Labret',
+      'Lip',
+      'Ashley',
+      'Jestrum',
+      'Philtrum',
+      'Smiley',
+      'Tongue',
+      'Tongue Webbing'
+    ]
+  },
+  {
+    id: 'piercing-body-surface',
+    title: 'Body & Surface',
+    group: 'piercing',
+    items: ['Navel', 'Lower Navel', 'Nipple', 'Dermal', 'Surface']
+  }
+];
+
+const PIERCING_PLACEMENT_HINTS = {
+  conch: 'Conch',
+  daith: 'Daith',
+  tragus: 'Tragus',
+  helix: 'Helix',
+  rook: 'Rook',
+  snug: 'Snug',
+  industrial: 'Industrial',
+  septum: 'Septum',
+  nostril: 'Nostril',
+  eyebrow: 'Eyebrow',
+  bridge: 'Bridge',
+  lip: 'Lip',
+  labret: 'Labret',
+  tongue: 'Tongue',
+  navel: 'Navel',
+  nipple: 'Nipple',
+  dermal: 'Dermal',
+  microdermal: 'Dermal',
+  surface: 'Surface',
+  lobe: '1st Lobe'
+};
+
+export function findBookingServiceByQuery(rawQuery) {
+  if (!rawQuery || typeof rawQuery !== 'string') return null;
+  const normalized = rawQuery.trim().toLowerCase();
+  if (!normalized) return null;
+
+  const slugified = normalized.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  for (const category of BOOKING_SERVICE_CATEGORIES) {
+    for (const item of category.items) {
+      const labelLower = item.label.toLowerCase();
+      const aliases = item.aliases || [];
+      const exactMatch =
+        item.slug === normalized ||
+        item.slug === slugified ||
+        labelLower === normalized ||
+        aliases.some(a => a.toLowerCase() === normalized || a.toLowerCase() === slugified);
+
+      if (exactMatch) {
+        let suggestedPlacement = item.defaultPlacement || null;
+        if (category.group === 'piercing') {
+          for (const [hintKey, placementVal] of Object.entries(PIERCING_PLACEMENT_HINTS)) {
+            if (normalized.includes(hintKey)) {
+              suggestedPlacement = placementVal;
+              break;
+            }
+          }
+        }
+        return {
+          ...item,
+          group: category.group,
+          suggestedPlacement
+        };
+      }
+    }
+  }
+
+  // Fallback partial match (e.g. "Flash Design: Rose Dagger", "Piercing")
+  if (normalized.includes('flash')) {
+    const flashItem = BOOKING_SERVICE_CATEGORIES[0].items.find(i => i.slug === 'flash-days');
+    if (flashItem) return { ...flashItem, group: 'tattoo', suggestedPlacement: null };
+  }
+  for (const category of BOOKING_SERVICE_CATEGORIES) {
+    for (const item of category.items) {
+      const aliases = item.aliases || [];
+      if (
+        item.label.toLowerCase().includes(normalized) ||
+        normalized.includes(item.slug) ||
+        aliases.some(a => normalized.includes(a.toLowerCase()))
+      ) {
+        let suggestedPlacement = item.defaultPlacement || null;
+        if (category.group === 'piercing') {
+          for (const [hintKey, placementVal] of Object.entries(PIERCING_PLACEMENT_HINTS)) {
+            if (normalized.includes(hintKey)) {
+              suggestedPlacement = placementVal;
+              break;
+            }
+          }
+        }
+        return {
+          ...item,
+          group: category.group,
+          suggestedPlacement
+        };
+      }
+    }
+  }
+
+  return null;
+}
 
 export { TATTOO_STYLES, PIERCING_DETAILED_SERVICES, ALL_DETAILED_SERVICES, getServiceBySlug, PIERCING_PRICE_MENU } from '@/src/data/servicesData';

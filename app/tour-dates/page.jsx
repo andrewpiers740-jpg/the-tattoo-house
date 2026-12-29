@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import { TOUR_DATES } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
 import { Calendar, MapPin } from 'lucide-react';
+
+export const metadata = buildMetadata({
+  title: 'Australia-Wide Mobile Tour Dates | The Tattoo House',
+  description:
+    'View upcoming mobile tattoo & piercing tour stops in Brisbane, Gold Coast, Sydney & Melbourne with licensed artists from The Tattoo House.',
+  path: '/tour-dates/',
+});
 
 export default function TourDatesPage() {
   return (

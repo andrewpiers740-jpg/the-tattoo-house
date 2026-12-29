@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
 import { MapPin, Truck, Calendar, ShieldCheck } from 'lucide-react';
+
+export const metadata = buildMetadata({
+  title: 'Bundaberg Studio & Mobile Services | The Tattoo House',
+  description:
+    'Visit our private flagship at 75 Bourbong St, Bundaberg QLD or book sterile mobile tattoo & piercing services anywhere across Australia.',
+  path: '/studio-mobile/',
+});
 
 export default function StudioMobilePage() {
   return (

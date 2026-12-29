@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { SITE, ARTISTS } from '@/src/config/site';
+import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Calendar, Sparkles, Award, CheckCircle2, AlertTriangle, FileText, ArrowRight, Shield } from 'lucide-react';
 import TrustpilotBadge from '@/components/TrustpilotBadge';
 
-export const metadata = {
-  title: 'About The Tattoo House | Bundaberg Studio & Mobile Australia-Wide',
-  description: 'Founded March 17, 2022 at 75 Bourbong St, Bundaberg QLD. Strictly appointment-only custom tattoo artistry and sterile body piercing by licensed Queensland artists Sami Grace Atkins, Mikaela Atkins, and Shannon Cooney.',
-  openGraph: {
-    title: 'About The Tattoo House | Bundaberg Studio & Mobile Australia-Wide',
-    description: 'Queensland licensed artists, hospital-grade sterility, strict appointment-only model, and Australia-wide mobile touring services.',
-    url: 'https://thetattoohouse.com/about/'
-  }
-};
+export const metadata = buildMetadata({
+  title: 'About The Studio & Artists | The Tattoo House Bundaberg',
+  description:
+    'Founded in 2022 at 75 Bourbong St, Bundaberg QLD. Licensed, appointment-only tattoo & piercing studio with Australia-wide mobile touring.',
+  path: '/about/',
+  image: '/images/studio_luxury_interior.jpg',
+});
 
 export default function AboutStudioPage() {
   const jsonLd = {
@@ -21,14 +20,14 @@ export default function AboutStudioPage() {
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thetattoohouse.com/" },
-          { "@type": "ListItem", "position": 2, "name": "The Studio", "item": "https://thetattoohouse.com/about/" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
+          { "@type": "ListItem", "position": 2, "name": "The Studio", "item": `${SITE_URL}/about/` }
         ]
       },
       {
         "@type": "AboutPage",
         "name": "About The Tattoo House Studio & Mobile Services",
-        "url": "https://thetattoohouse.com/about/",
+        "url": `${SITE_URL}/about/`,
         "description": "Comprehensive background on The Tattoo House, our founding history, licensed Queensland artists, infection control protocols, and Queensland age verification laws.",
         "mainEntity": {
           "@type": "Organization",
@@ -131,7 +130,7 @@ export default function AboutStudioPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {ARTISTS.map((artist) => (
               <div key={artist.id} className="bg-[#12141A] border border-white/[0.08] hover:border-[#F5C542]/50 rounded-2xl overflow-hidden flex flex-col shadow-2xl transition duration-300 group">
-                <div className="relative h-72 sm:h-80 bg-black">
+                <Link href={`/artists/${artist.slug}/`} className="relative h-72 sm:h-80 bg-black block">
                   <Image 
                     src={artist.image} 
                     alt={`${artist.name} - Licensed Artist at The Tattoo House`} 
@@ -144,12 +143,16 @@ export default function AboutStudioPage() {
                   <span className="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-white/10 text-[#F5C542] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                     QLD Licensed
                   </span>
-                </div>
+                </Link>
 
                 <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                   <div className="space-y-3">
                     <div>
-                      <h3 className="text-xl font-bold text-white font-serif tracking-wide">{artist.name}</h3>
+                      <h3 className="text-xl font-bold text-white font-serif tracking-wide">
+                        <Link href={`/artists/${artist.slug}/`} className="hover:text-[#F5C542] transition">
+                          {artist.name}
+                        </Link>
+                      </h3>
                       <span className="text-[#F5C542] text-xs font-semibold block mt-0.5">{artist.role}</span>
                     </div>
                     <p className="text-xs text-[#9CA3AF] leading-relaxed">{artist.bio}</p>
@@ -166,7 +169,14 @@ export default function AboutStudioPage() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-white/[0.06]">
+                  <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
+                    <Link 
+                      href={`/artists/${artist.slug}/`}
+                      className="w-full text-center bg-black/60 hover:bg-white/10 text-white border border-white/10 font-bold py-2.5 rounded-xl text-[11px] uppercase tracking-widest transition flex items-center justify-center gap-1.5"
+                    >
+                      <span>View Artist Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#F5C542]" />
+                    </Link>
                     <Link 
                       href={`/booking/?artist=${artist.slug}`}
                       className="w-full text-center bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold py-3 rounded-xl text-xs uppercase tracking-widest transition flex items-center justify-center gap-1.5 shadow"

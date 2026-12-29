@@ -1,5 +1,13 @@
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
+
+export const metadata = buildMetadata({
+  title: 'Wholesale Studio & Artist Supplies | The Tattoo House',
+  description:
+    'Apply for trade pricing on sterile cartridges, nitrile gloves, inks & barrier equipment dispatched from Bundaberg QLD to licensed AU studios.',
+  path: '/wholesale/',
+});
 
 export default function WholesalePage() {
   return (

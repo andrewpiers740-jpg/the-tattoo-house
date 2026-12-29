@@ -16,7 +16,7 @@ export default function AdminPage() {
   // Payment composer state
   const [selectedOrderId, setSelectedOrderId] = useState('');
   const [paymentBlob, setPaymentBlob] = useState(
-    "Bank: National Australia Bank (NAB)\nAccount Name: The Tattoo House QLD\nBSB: 064-486\nAccount Number: 1092 8493\nPayID: book@thetattoohouse.com\nReference: TAT-XXXX"
+    `Bank: National Australia Bank (NAB)\nAccount Name: The Tattoo House QLD\nBSB: 064-486\nAccount Number: 1092 8493\nPayID: ${SITE.email}\nReference: TAT-XXXX`
   );
   const [sendingPayment, setSendingPayment] = useState(false);
 
@@ -238,15 +238,50 @@ export default function AdminPage() {
             <div className="space-y-4">
               {enquiries.map(e => (
                 <div key={e.id} className="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-3">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <span className="text-xs uppercase bg-amber-500/20 text-amber-400 font-bold px-2 py-0.5 rounded">{e.type}</span>
-                      <h4 className="font-bold text-base mt-1">{e.name} ({e.email})</h4>
-                      <span className="text-xs text-zinc-400">Phone: {e.phone} &bull; Artist: {e.artist}</span>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs uppercase bg-amber-500/20 text-amber-400 font-bold px-2 py-0.5 rounded">{e.type}</span>
+                        {e.type === 'booking' && e.idVerification?.provided ? (
+                          <span className="text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold px-2 py-0.5 rounded inline-flex items-center gap-1">
+                            <CheckCircle className="w-3 h-3" />
+                            <span>Photo ID Attached</span>
+                          </span>
+                        ) : e.type === 'booking' ? (
+                          <span className="text-xs bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded">
+                            ID Check In Person
+                          </span>
+                        ) : null}
+                      </div>
+                      <h4 className="font-bold text-base mt-1.5 break-words">{e.name} ({e.email})</h4>
+                      <span className="text-xs text-zinc-400 block">
+                        Phone: {e.phone || '—'}
+                        {e.artist ? ` • Artist: ${e.artist}` : ''}
+                        {e.preferredDate ? ` • Date: ${e.preferredDate}` : ''}
+                      </span>
                     </div>
-                    <span className="text-xs text-zinc-500">{new Date(e.createdAt).toLocaleString()}</span>
+                    <span className="text-xs text-zinc-500 shrink-0">{new Date(e.createdAt).toLocaleString()}</span>
                   </div>
-                  <p className="text-sm text-zinc-300 bg-black/40 p-3 rounded border border-zinc-800">{e.message || e.service}</p>
+                  {e.type === 'booking' && (e.service || e.placement || e.size || e.timeSlot) && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400 bg-black/30 px-3 py-2 rounded border border-zinc-800/80">
+                      {e.service && <span><strong className="text-zinc-200">Service:</strong> {e.service}</span>}
+                      {e.sessionFormat && <span><strong className="text-zinc-200">Format:</strong> {e.sessionFormat === 'mobile' ? `Mobile (${e.mobileLocation || 'TBC'})` : 'Bundaberg Studio'}</span>}
+                      {e.timeSlot && <span><strong className="text-zinc-200">Time:</strong> {e.timeSlot}</span>}
+                      {e.placement && <span><strong className="text-zinc-200">Placement:</strong> {e.placement}</span>}
+                      {e.size && <span><strong className="text-zinc-200">Size:</strong> {e.size}</span>}
+                    </div>
+                  )}
+                  {e.idVerification?.provided && (
+                    <div className="bg-emerald-950/30 border border-emerald-500/25 rounded-lg px-3.5 py-2.5 text-xs text-emerald-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <span className="truncate">
+                        <strong className="text-emerald-300">Age Verification ID:</strong> {e.idVerification.fileName} ({e.idVerification.fileSizeLabel || 'Uploaded'})
+                      </span>
+                      <span className="text-[11px] text-emerald-300/80 shrink-0">
+                        Sent to {SITE.email} (not stored in DB)
+                      </span>
+                    </div>
+                  )}
+                  <p className="text-sm text-zinc-300 bg-black/40 p-3 rounded border border-zinc-800 break-words">{e.message || e.service}</p>
                   <div className="flex justify-end">
                     <button 
                       onClick={() => { setSelectedEnquiryId(e.id); setActiveTab('composer'); }}

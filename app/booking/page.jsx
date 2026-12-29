@@ -1,7 +1,14 @@
 'use client';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { SITE, ARTISTS, SERVICES } from '@/src/config/site';
+import {
+  SITE,
+  ARTISTS,
+  BOOKING_SERVICE_CATEGORIES,
+  BOOKING_PLACEMENTS,
+  findBookingServiceByQuery
+} from '@/src/config/site';
 import { 
   Calendar as CalendarIcon, 
   Clock, 
@@ -15,10 +22,64 @@ import {
   Sparkles, 
   ShieldCheck,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  FileText,
+  X,
+  AlertCircle
 } from 'lucide-react';
 
-export default function BookingPage() {
+const MAX_ID_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_ID_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getPlacementGroup(placementValue) {
+  const match = BOOKING_PLACEMENTS.find(group => group.items.includes(placementValue));
+  return match ? match.group : 'tattoo';
+}
+
+function resolveInitialBookingParams(serviceParam, artistParam, typeParam) {
+  const matchedService = findBookingServiceByQuery(serviceParam);
+  const serviceLower = (serviceParam || '').toLowerCase();
+
+  let initialArtist = 'No Preference';
+  if (artistParam) {
+    const artistLower = artistParam.trim().toLowerCase();
+    const matchedArtist = ARTISTS.find(
+      a => a.slug.toLowerCase() === artistLower || a.name.toLowerCase() === artistLower
+    );
+    if (matchedArtist) initialArtist = matchedArtist.name;
+  }
+
+  let initialSize = 'Medium (4 - 7 inches)';
+  if (typeParam === 'small') {
+    initialSize = 'Small (2 - 4 inches)';
+  } else if (typeParam === 'large') {
+    initialSize = 'Full Day Session / Major Piece';
+  } else if (matchedService?.group === 'piercing') {
+    initialSize = 'Piercing Only';
+  }
+
+  const initialSessionFormat = serviceLower.includes('mobile tour') ? 'mobile' : 'studio';
+
+  return {
+    sessionFormat: initialSessionFormat,
+    serviceStyle: matchedService ? matchedService.label : 'Black & Grey Realism',
+    serviceFilter: matchedService ? matchedService.group : 'all',
+    placementFilter: matchedService ? matchedService.group : 'all',
+    placement: matchedService
+      ? matchedService.suggestedPlacement || (matchedService.group === 'piercing' ? '1st Lobe' : 'Forearm / Inner Arm')
+      : 'Forearm / Inner Arm',
+    preferredArtist: initialArtist,
+    estimatedSize: initialSize
+  };
+}
+
+function BookingFormContent({ initialParams }) {
   // Calendar state
   const today = new Date();
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
@@ -30,13 +91,15 @@ export default function BookingPage() {
   const [selectedDate, setSelectedDate] = useState(defaultDateObj.toISOString().split('T')[0]);
 
   // Form state
-  const [sessionFormat, setSessionFormat] = useState('studio'); // 'studio' | 'mobile'
+  const [sessionFormat, setSessionFormat] = useState(initialParams.sessionFormat); // 'studio' | 'mobile'
   const [mobileLocation, setMobileLocation] = useState('');
   const [sessionTime, setSessionTime] = useState('Morning Session (9:30 AM – 12:00 PM)');
-  const [serviceStyle, setServiceStyle] = useState('Black & Grey Realism');
-  const [preferredArtist, setPreferredArtist] = useState('No Preference');
-  const [placement, setPlacement] = useState('Forearm / Inner Arm');
-  const [estimatedSize, setEstimatedSize] = useState('Medium (4 - 7 inches)');
+  const [serviceFilter, setServiceFilter] = useState(initialParams.serviceFilter); // 'all' | 'tattoo' | 'piercing'
+  const [serviceStyle, setServiceStyle] = useState(initialParams.serviceStyle);
+  const [preferredArtist, setPreferredArtist] = useState(initialParams.preferredArtist);
+  const [placementFilter, setPlacementFilter] = useState(initialParams.placementFilter); // 'all' | 'tattoo' | 'piercing'
+  const [placement, setPlacement] = useState(initialParams.placement);
+  const [estimatedSize, setEstimatedSize] = useState(initialParams.estimatedSize);
   const [concept, setConcept] = useState('');
   const [referenceUrl, setReferenceUrl] = useState('');
   const [uploadedFiles, setUploadedFiles] = useState([]);
@@ -44,8 +107,27 @@ export default function BookingPage() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
 
+  // Optional Age Verification Photo ID state
+  const [idFile, setIdFile] = useState(null);
+  const [idPreviewUrl, setIdPreviewUrl] = useState(null);
+  const [idError, setIdError] = useState('');
+  const [isDraggingId, setIsDraggingId] = useState(false);
+  const idInputRef = useRef(null);
+  const idPreviewUrlRef = useRef(null);
+
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [successBooking, setSuccessBooking] = useState(null);
+
+  // Revoke any active preview object URL on unmount
+  useEffect(() => {
+    return () => {
+      if (idPreviewUrlRef.current) {
+        URL.revokeObjectURL(idPreviewUrlRef.current);
+        idPreviewUrlRef.current = null;
+      }
+    };
+  }, []);
 
   // Calendar calculations
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -114,44 +196,138 @@ export default function BookingPage() {
     }
   };
 
+  const clearIdPreviewUrl = () => {
+    if (idPreviewUrlRef.current) {
+      URL.revokeObjectURL(idPreviewUrlRef.current);
+      idPreviewUrlRef.current = null;
+    }
+    setIdPreviewUrl(null);
+  };
+
+  const validateAndSetIdFile = (file) => {
+    if (!file) return;
+    setIdError('');
+    if (!ALLOWED_ID_TYPES.includes(file.type)) {
+      setIdError('Please upload a JPG, PNG, WebP image, or PDF document (max 5MB).');
+      if (idInputRef.current) idInputRef.current.value = '';
+      return;
+    }
+    if (file.size > MAX_ID_FILE_SIZE) {
+      setIdError('File is too large. Maximum allowed size is 5MB.');
+      if (idInputRef.current) idInputRef.current.value = '';
+      return;
+    }
+    clearIdPreviewUrl();
+    if (file.type.startsWith('image/')) {
+      const nextUrl = URL.createObjectURL(file);
+      idPreviewUrlRef.current = nextUrl;
+      setIdPreviewUrl(nextUrl);
+    }
+    setIdFile(file);
+  };
+
+  const handleIdInputChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      validateAndSetIdFile(file);
+    }
+  };
+
+  const handleIdDrop = (e) => {
+    e.preventDefault();
+    setIsDraggingId(false);
+    const files = e.dataTransfer?.files;
+    if (!files || files.length === 0) return;
+    if (files.length > 1) {
+      setIdError('Please attach only 1 ID file.');
+      return;
+    }
+    validateAndSetIdFile(files[0]);
+  };
+
+  const handleIdRemove = () => {
+    clearIdPreviewUrl();
+    setIdFile(null);
+    setIdError('');
+    if (idInputRef.current) idInputRef.current.value = '';
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError('');
     try {
-      const res = await fetch('/api/enquiries', {
+      const formData = new FormData();
+      formData.append('type', 'booking');
+      formData.append('sessionFormat', sessionFormat);
+      formData.append('mobileLocation', sessionFormat === 'mobile' ? mobileLocation : 'Bundaberg Studio');
+      formData.append('date', selectedDate);
+      formData.append('timeSlot', sessionTime);
+      formData.append('service', serviceStyle);
+      formData.append('artist', preferredArtist);
+      formData.append('placement', placement);
+      formData.append('size', estimatedSize);
+      formData.append('message', concept);
+      formData.append('referenceUrl', referenceUrl);
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('phone', phone);
+      if (idFile) {
+        formData.append('idDocument', idFile);
+      }
+
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'booking',
-          sessionFormat,
-          mobileLocation: sessionFormat === 'mobile' ? mobileLocation : 'Bundaberg Studio',
-          date: selectedDate,
-          timeSlot: sessionTime,
-          service: serviceStyle,
-          artist: preferredArtist,
-          placement,
-          size: estimatedSize,
-          message: concept,
-          referenceUrl,
-          name,
-          email,
-          phone
-        })
+        body: formData
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setSuccessBooking(data.enquiry);
       } else {
-        alert(data.error || 'Failed to submit appointment request.');
+        setSubmitError(data.error || 'Failed to submit appointment request. Please try again.');
       }
     } catch (err) {
-      alert('Error submitting appointment: ' + err.message);
+      setSubmitError('Unable to submit appointment request right now. Please try again or contact us on WhatsApp.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const whatsappMessage = `Hi The Tattoo House, I would like to book a ${serviceStyle} session on ${selectedDate} (${sessionTime}) with ${preferredArtist}. Name: ${name}, Phone: ${phone}.`;
+  const handleSelectService = (item, group) => {
+    setServiceStyle(item.label);
+    setPlacementFilter(group);
+    const currentPlacementGroup = getPlacementGroup(placement);
+    if (currentPlacementGroup !== group) {
+      setPlacement(item.defaultPlacement || (group === 'piercing' ? '1st Lobe' : 'Forearm / Inner Arm'));
+    }
+    if (group === 'piercing') {
+      setEstimatedSize('Piercing Only');
+    } else if (estimatedSize === 'Piercing Only') {
+      setEstimatedSize('Medium (4 - 7 inches)');
+    }
+  };
+
+  const visibleServiceGroups = useMemo(() => {
+    if (serviceFilter === 'all') return BOOKING_SERVICE_CATEGORIES;
+    return BOOKING_SERVICE_CATEGORIES.filter(cat => cat.group === serviceFilter);
+  }, [serviceFilter]);
+
+  const visiblePlacementGroups = useMemo(() => {
+    if (placementFilter === 'all') return BOOKING_PLACEMENTS;
+    return BOOKING_PLACEMENTS.filter(group => group.group === placementFilter);
+  }, [placementFilter]);
+
+  const totalVisibleServices = useMemo(
+    () => visibleServiceGroups.reduce((sum, cat) => sum + cat.items.length, 0),
+    [visibleServiceGroups]
+  );
+
+  const totalVisiblePlacements = useMemo(
+    () => visiblePlacementGroups.reduce((sum, grp) => sum + grp.items.length, 0),
+    [visiblePlacementGroups]
+  );
+
+  const whatsappMessage = `Hi ${SITE.name}, I would like to book a ${serviceStyle} session (${placement}) on ${selectedDate} (${sessionTime}) with ${preferredArtist}. Name: ${name}, Phone: ${phone}.`;
   const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -187,12 +363,13 @@ export default function BookingPage() {
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
             </Link>
-            <a 
-              href="#booking-form"
-              className="bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#F5C542]/20"
+            <button
+              type="button"
+              onClick={() => document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#F5C542]/20 cursor-pointer"
             >
               Book Appointment
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -219,6 +396,11 @@ export default function BookingPage() {
             <p className="text-sm text-zinc-300">Reference: <span className="font-mono font-bold text-white">{successBooking.id}</span></p>
             <p className="text-xs text-[#9CA3AF] leading-relaxed">
               We have dispatched your brief to our artists. A confirmation email and secure payment link for your <strong className="text-white">${SITE.bookingDeposit} AUD deposit</strong> has been sent to <span className="text-white">{successBooking.email}</span>.
+            </p>
+            <p className="text-[11px] text-zinc-400 bg-black/40 border border-white/10 rounded-xl px-4 py-3">
+              {successBooking.idVerification?.provided
+                ? `Optional Photo ID received (${successBooking.idVerification.fileName}) and forwarded securely to ${SITE.email} for 18+ verification.`
+                : 'No Photo ID uploaded — please bring valid 18+ government-issued photo ID on the day of your session.'}
             </p>
             <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
               <a 
@@ -413,32 +595,85 @@ export default function BookingPage() {
             </div>
 
             {/* Right Column — Single Large Form Card (CONSULTATION & CONTACT DETAILS) (5 Cols) */}
-            <div className="lg:col-span-5 bg-[#12141A] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl sticky top-24">
+            <div className="lg:col-span-5 bg-[#12141A] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl min-w-0">
               <h3 className="text-lg font-bold uppercase tracking-wider text-white font-serif border-b border-white/10 pb-3">
                 CONSULTATION & CONTACT DETAILS
               </h3>
 
-              {/* Service Category / Style */}
-              <div className="space-y-2">
-                <label className="block text-xs font-semibold uppercase text-white">Service Category / Style *</label>
-                <div className="flex flex-wrap gap-2">
+              {/* Service Category / Style (Dynamic from src/config/site.js) */}
+              <div className="space-y-3 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-xs font-semibold uppercase text-white">Service Category / Style *</label>
+                  <span className="text-[11px] font-mono text-[#9CA3AF]">{totalVisibleServices} options</span>
+                </div>
+
+                {/* Compact Filter Toggle: All | Tattoo | Piercing */}
+                <div
+                  role="tablist"
+                  aria-label="Filter service categories"
+                  className="grid grid-cols-3 gap-1.5 bg-[#0B0C10] border border-white/10 rounded-xl p-1"
+                >
                   {[
-                    'Black & Grey Realism', 
-                    'Fine-Line Realism', 
-                    'Custom Tattoo Design', 
-                    'Colour Realism & Neotraditional', 
-                    'Body & Ear Piercing', 
-                    'Cover-Ups & Reworks',
-                    'Tattoo Removal'
-                  ].map(style => (
+                    { id: 'all', label: 'All' },
+                    { id: 'tattoo', label: 'Tattoo' },
+                    { id: 'piercing', label: 'Piercing' }
+                  ].map(tab => (
                     <button
-                      key={style}
+                      key={tab.id}
                       type="button"
-                      onClick={() => setServiceStyle(style)}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-bold transition border ${serviceStyle === style ? 'border-[#F5C542] bg-[#F5C542] text-black' : 'border-white/10 bg-black/40 text-zinc-300 hover:border-white/30'}`}
+                      role="tab"
+                      aria-selected={serviceFilter === tab.id}
+                      onClick={() => setServiceFilter(tab.id)}
+                      className={`min-h-[44px] rounded-lg text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+                        serviceFilter === tab.id
+                          ? 'bg-[#F5C542] text-black shadow-sm'
+                          : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      }`}
                     >
-                      {style}
+                      {tab.label}
                     </button>
+                  ))}
+                </div>
+
+                {/* Selected Summary */}
+                <div className="bg-[#0B0C10] border border-[#F5C542]/30 rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-xs min-w-0">
+                  <span className="text-[#9CA3AF] shrink-0">Selected:</span>
+                  <span className="text-[#F5C542] font-semibold truncate text-right" title={serviceStyle}>{serviceStyle}</span>
+                </div>
+
+                {/* Grouped Selectable Pills */}
+                <div className="max-h-[300px] overflow-y-auto pr-1 space-y-4 border border-white/5 rounded-xl p-3 bg-[#0B0C10]/60">
+                  {visibleServiceGroups.map(category => (
+                    <div key={category.id} className="space-y-2">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-1">
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#F5C542]">
+                          {category.title}
+                        </span>
+                        <span className="text-[10px] font-mono text-[#9CA3AF]">
+                          {category.items.length}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {category.items.map(item => {
+                          const isActive = serviceStyle === item.label;
+                          return (
+                            <button
+                              key={item.slug}
+                              type="button"
+                              aria-pressed={isActive}
+                              onClick={() => handleSelectService(item, category.group)}
+                              className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold transition border text-left break-words cursor-pointer ${
+                                isActive
+                                  ? 'border-[#F5C542] bg-[#F5C542]/15 text-[#F5C542] shadow-sm shadow-[#F5C542]/10'
+                                  : 'border-white/10 bg-[#12141A] text-zinc-300 hover:border-white/30 hover:text-white'
+                              }`}
+                            >
+                              {item.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -447,12 +682,12 @@ export default function BookingPage() {
               <div className="space-y-2">
                 <label className="block text-xs font-semibold uppercase text-white">Preferred Artist (Optional)</label>
                 <div className="flex flex-wrap gap-2">
-                  {['No Preference', 'Sami Grace Atkins', 'Mikaela Atkins', 'Shannon Cooney'].map(art => (
+                  {['No Preference', ...ARTISTS.map(a => a.name)].map(art => (
                     <button
                       key={art}
                       type="button"
                       onClick={() => setPreferredArtist(art)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${preferredArtist === art ? 'border-[#F5C542] bg-[#F5C542]/20 text-[#F5C542]' : 'border-white/10 bg-black/40 text-zinc-400 hover:border-white/30'}`}
+                      className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold transition border cursor-pointer ${preferredArtist === art ? 'border-[#F5C542] bg-[#F5C542]/15 text-[#F5C542]' : 'border-white/10 bg-[#0B0C10] text-zinc-300 hover:border-white/30'}`}
                     >
                       {art}
                     </button>
@@ -460,23 +695,80 @@ export default function BookingPage() {
                 </div>
               </div>
 
-              {/* Anatomical Body Placement 3x3 Grid */}
-              <div className="space-y-2">
-                <label className="block text-xs font-semibold uppercase text-white">Anatomical Body Placement *</label>
-                <div className="grid grid-cols-3 gap-2">
+              {/* Anatomical Body Placement (Dynamic Grouped Grid from src/config/site.js) */}
+              <div className="space-y-3 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-xs font-semibold uppercase text-white">Anatomical Body Placement *</label>
+                  <span className="text-[11px] font-mono text-[#9CA3AF]">{totalVisiblePlacements} options</span>
+                </div>
+
+                {/* Compact Filter Toggle: All | Tattoo | Piercing */}
+                <div
+                  role="tablist"
+                  aria-label="Filter body placements"
+                  className="grid grid-cols-3 gap-1.5 bg-[#0B0C10] border border-white/10 rounded-xl p-1"
+                >
                   {[
-                    'Forearm / Inner Arm', 'Outer Bicep / Shoulder', 'Full Sleeve / Half Sleeve',
-                    'Chest / Sternum', 'Ribs / Side Torso', 'Upper Back / Shoulder Blade',
-                    'Thigh / Leg', 'Calf / Shin', 'Ear / Facial / Other'
-                  ].map(place => (
+                    { id: 'all', label: 'All' },
+                    { id: 'tattoo', label: 'Tattoo' },
+                    { id: 'piercing', label: 'Piercing' }
+                  ].map(tab => (
                     <button
-                      key={place}
+                      key={tab.id}
                       type="button"
-                      onClick={() => setPlacement(place)}
-                      className={`p-2.5 rounded-lg text-[11px] font-semibold transition border text-center ${placement === place ? 'border-[#F5C542] bg-[#F5C542]/20 text-[#F5C542]' : 'border-white/10 bg-black/40 text-zinc-300 hover:border-white/30'}`}
+                      role="tab"
+                      aria-selected={placementFilter === tab.id}
+                      onClick={() => setPlacementFilter(tab.id)}
+                      className={`min-h-[44px] rounded-lg text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+                        placementFilter === tab.id
+                          ? 'bg-[#F5C542] text-black shadow-sm'
+                          : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      }`}
                     >
-                      {place}
+                      {tab.label}
                     </button>
+                  ))}
+                </div>
+
+                {/* Selected Summary */}
+                <div className="bg-[#0B0C10] border border-[#F5C542]/30 rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-xs min-w-0">
+                  <span className="text-[#9CA3AF] shrink-0">Selected:</span>
+                  <span className="text-[#F5C542] font-semibold truncate text-right" title={placement}>{placement}</span>
+                </div>
+
+                {/* Grouped Pill Grid */}
+                <div className="max-h-[320px] overflow-y-auto pr-1 space-y-4 border border-white/5 rounded-xl p-3 bg-[#0B0C10]/60">
+                  {visiblePlacementGroups.map(group => (
+                    <div key={group.id} className="space-y-2">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-1">
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#F5C542]">
+                          {group.title}
+                        </span>
+                        <span className="text-[10px] font-mono text-[#9CA3AF]">
+                          {group.items.length}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {group.items.map(place => {
+                          const isActive = placement === place;
+                          return (
+                            <button
+                              key={`${group.id}-${place}`}
+                              type="button"
+                              aria-pressed={isActive}
+                              onClick={() => setPlacement(place)}
+                              className={`min-h-[44px] px-2.5 py-2 rounded-lg text-[11px] font-semibold transition border text-center leading-tight break-words cursor-pointer ${
+                                isActive
+                                  ? 'border-[#F5C542] bg-[#F5C542]/15 text-[#F5C542] shadow-sm shadow-[#F5C542]/10'
+                                  : 'border-white/10 bg-[#12141A] text-zinc-300 hover:border-white/30 hover:text-white'
+                              }`}
+                            >
+                              {place}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -570,6 +862,99 @@ export default function BookingPage() {
                 </div>
               </div>
 
+              {/* Age Verification — Photo ID (Optional) */}
+              <div className="space-y-3 pt-4 border-t border-white/10 min-w-0">
+                <div className="flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#F5C542] shrink-0 mt-0.5" />
+                  <label htmlFor="age-verification-id" className="block text-xs font-bold uppercase tracking-wider text-white leading-snug">
+                    AGE VERIFICATION — PHOTO ID (OPTIONAL)
+                  </label>
+                </div>
+
+                <p className="text-[11px] text-[#9CA3AF] leading-relaxed">
+                  Upload a clear photo of your government-issued photo ID or driver&apos;s licence for faster check-in. This is optional — if you prefer, our artists can verify your ID in person on the day of your session. (Strict 18+ photo ID required for all tattooing under Queensland law.)
+                </p>
+
+                <input
+                  id="age-verification-id"
+                  ref={idInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  required={false}
+                  onChange={handleIdInputChange}
+                  className="sr-only"
+                />
+
+                {!idFile ? (
+                  <label
+                    htmlFor="age-verification-id"
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDraggingId(true);
+                    }}
+                    onDragLeave={() => setIsDraggingId(false)}
+                    onDrop={handleIdDrop}
+                    className={`w-full min-h-[76px] p-4 rounded-xl border border-dashed cursor-pointer transition flex flex-col items-center justify-center text-center gap-1.5 ${
+                      isDraggingId
+                        ? 'border-[#F5C542] bg-[#F5C542]/10 text-white'
+                        : 'border-white/20 bg-[#0B0C10] hover:border-[#F5C542]/80 text-zinc-300'
+                    }`}
+                  >
+                    <Upload className="w-5 h-5 text-[#F5C542]" />
+                    <span className="text-xs font-semibold text-white">Upload Photo ID / Driver&apos;s Licence</span>
+                    <span className="text-[11px] text-[#9CA3AF]">JPG, PNG, WebP or PDF &bull; Max 5MB &bull; 1 file (Optional)</span>
+                  </label>
+                ) : (
+                  <div className="w-full bg-[#0B0C10] border border-[#F5C542]/40 rounded-xl p-3 flex items-center gap-3 min-w-0">
+                    {idPreviewUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={idPreviewUrl}
+                        alt="Uploaded Photo ID preview"
+                        className="w-14 h-14 rounded-lg object-cover border border-white/15 shrink-0 bg-black"
+                      />
+                    ) : (
+                      <div className="w-14 h-14 rounded-lg bg-[#12141A] border border-white/15 flex flex-col items-center justify-center shrink-0 text-[#F5C542]">
+                        <FileText className="w-5 h-5" />
+                        <span className="text-[9px] font-mono uppercase mt-0.5">PDF</span>
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-semibold text-white truncate" title={idFile.name}>
+                        {idFile.name}
+                      </p>
+                      <p className="text-[11px] text-[#9CA3AF] mt-0.5">
+                        {formatFileSize(idFile.size)} &bull; Ready to attach
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleIdRemove}
+                      aria-label="Remove uploaded Photo ID"
+                      className="min-h-[44px] min-w-[44px] px-3 rounded-lg border border-white/15 bg-[#12141A] hover:border-red-400/60 hover:text-red-300 text-zinc-200 text-xs font-semibold transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                )}
+
+                {idError && (
+                  <div role="alert" className="flex items-start gap-2 text-[11px] text-red-300 bg-red-950/40 border border-red-500/40 rounded-lg px-3 py-2">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    <span>{idError}</span>
+                  </div>
+                )}
+
+                <p className="text-[11px] text-[#9CA3AF] leading-relaxed">
+                  Your ID is transmitted securely for age verification only and handled in accordance with our{' '}
+                  <Link href="/privacy/" className="text-[#F5C542] hover:underline font-medium">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+              </div>
+
               {/* What Happens Next? 3 compact bordered step cards */}
               <div className="space-y-2 pt-2 border-t border-white/10">
                 <span className="text-[11px] font-bold text-[#F5C542] uppercase tracking-wider block">What Happens Next?</span>
@@ -594,12 +979,19 @@ export default function BookingPage() {
                 * Submitting this form registers an appointment request. Your booking will be reviewed prior to confirmation.
               </p>
 
+              {submitError && (
+                <div role="alert" className="flex items-start gap-2.5 text-xs text-red-200 bg-red-950/40 border border-red-500/50 rounded-xl px-4 py-3">
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               {/* Submit CTA */}
               <div className="space-y-3 pt-2">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold py-4 rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#F5C542]/20 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full min-h-[48px] bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold py-4 rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#F5C542]/20 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{submitting ? 'Submitting Appointment...' : 'Submit Appointment Request'}</span>
@@ -623,5 +1015,33 @@ export default function BookingPage() {
       </div>
 
     </div>
+  );
+}
+
+function BookingSearchParamsGate() {
+  const searchParams = useSearchParams();
+  const serviceParam = searchParams.get('service') || '';
+  const artistParam = searchParams.get('artist') || '';
+  const typeParam = searchParams.get('type') || '';
+
+  const initialParams = resolveInitialBookingParams(serviceParam, artistParam, typeParam);
+  const formKey = `${serviceParam}|${artistParam}|${typeParam}`;
+
+  return <BookingFormContent key={formKey} initialParams={initialParams} />;
+}
+
+export default function BookingPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-[#0B0C10] text-white min-h-screen py-24 px-4 text-center">
+          <p className="text-xs font-mono uppercase tracking-widest text-[#F5C542]">
+            Loading Booking Gateway...
+          </p>
+        </div>
+      }
+    >
+      <BookingSearchParamsGate />
+    </Suspense>
   );
 }

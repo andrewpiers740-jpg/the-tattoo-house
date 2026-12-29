@@ -48,7 +48,7 @@ export default function ServiceGalleryLightbox({ gallery = [], styleName = '' })
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 backdrop-blur-md p-4 sm:p-6"
           onClick={() => setActiveImage(null)}
         >
           <div

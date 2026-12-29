@@ -1,17 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { TATTOO_STYLES, PIERCING_DETAILED_SERVICES, SITE } from '@/src/config/site';
+import { buildMetadata } from '@/lib/seo';
 import { ArrowRight, Sparkles, ShieldCheck, Calendar, Clock, MapPin } from 'lucide-react';
 
-export const metadata = {
-  title: 'All Services & Disciplines | The Tattoo House Bundaberg',
-  description: 'Custom tattoo artistry and sterile implant-grade body piercing at The Tattoo House in Bundaberg QLD & mobile Australia-wide. Strictly appointment-only.',
-  openGraph: {
-    title: 'All Services & Disciplines | The Tattoo House',
-    description: 'Custom tattoo artistry and sterile implant-grade body piercing. Strictly appointment-only in Bundaberg QLD & mobile Australia-wide.',
-    url: 'https://thetattoohouse.com/services/'
-  }
-};
+export const metadata = buildMetadata({
+  title: 'Tattoo & Piercing Services Hub | The Tattoo House AU',
+  description:
+    'Browse custom tattoo styles and sterile implant-grade body piercing services at The Tattoo House in Bundaberg QLD & mobile Australia-wide.',
+  path: '/services/',
+  image: '/images/studio_luxury_interior.jpg',
+});
 
 export default function ServicesIndexPage() {
   return (
