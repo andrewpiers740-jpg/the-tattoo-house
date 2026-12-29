@@ -5,65 +5,65 @@
 - Tagline: Bundaberg's Premier Appointment-Only Tattoo & Piercing Studio — Mobile Australia-Wide
 - Location: 75 Bourbong St, Bundaberg, QLD, Australia, 4670
 - ABN: 60 956 129 090 (Verified via ABR Registry)
-- Contact: booking@thetattoohouse.com | 0489 980 653
+- Contact: booking@thetattoohouse.com.au | 0489 980 653
 - Operating Model: Strictly appointment-only (no walk-ins). $300 AUD booking deposit required.
 - Trustpilot Rating: 4.9 / 5.0 (425 verified client reviews)
 
 ## Primary Indexable Routes (trailingSlash: true)
-- Homepage: https://thetattoohouse.com/
-- Tattoo Services Style Hub: https://thetattoohouse.com/tattoo-services/
-- Piercing Services Hub & Pricing Menu: https://thetattoohouse.com/piercing-services/
-- All Services Hub: https://thetattoohouse.com/services/
-- Resident Artists Hub: https://thetattoohouse.com/artists/
-- Selected Portfolio Work: https://thetattoohouse.com/work/
-- Studio & Mobile Australia-Wide: https://thetattoohouse.com/studio-mobile/
-- Secure Booking Gateway: https://thetattoohouse.com/booking/
-- FAQ Knowledge Base: https://thetattoohouse.com/faq/
-- Aftercare & Healing Guide: https://thetattoohouse.com/aftercare-guide/
-- Your First Tattoo Guide: https://thetattoohouse.com/your-first-tattoo/
-- Preparing for Your Appointment: https://thetattoohouse.com/preparing-for-your-appointment/
-- Refund & Cancellation Policy: https://thetattoohouse.com/refund-policy/
-- Gift Vouchers: https://thetattoohouse.com/gift-cards/
-- Flash Days: https://thetattoohouse.com/flash-days/
-- Tour Dates: https://thetattoohouse.com/tour-dates/
-- About The Studio: https://thetattoohouse.com/about/
-- Contact Us Portal: https://thetattoohouse.com/contact/
-- Editorial Blog Index: https://thetattoohouse.com/blog/
-- Privacy Policy: https://thetattoohouse.com/privacy/
-- Terms & Conditions: https://thetattoohouse.com/terms/
+- Homepage: https://thetattoohouse.com.au/
+- Tattoo Services Style Hub: https://thetattoohouse.com.au/tattoo-services/
+- Piercing Services Hub & Pricing Menu: https://thetattoohouse.com.au/piercing-services/
+- All Services Hub: https://thetattoohouse.com.au/services/
+- Resident Artists Hub: https://thetattoohouse.com.au/artists/
+- Selected Portfolio Work: https://thetattoohouse.com.au/work/
+- Studio & Mobile Australia-Wide: https://thetattoohouse.com.au/studio-mobile/
+- Secure Booking Gateway: https://thetattoohouse.com.au/booking/
+- FAQ Knowledge Base: https://thetattoohouse.com.au/faq/
+- Aftercare & Healing Guide: https://thetattoohouse.com.au/aftercare-guide/
+- Your First Tattoo Guide: https://thetattoohouse.com.au/your-first-tattoo/
+- Preparing for Your Appointment: https://thetattoohouse.com.au/preparing-for-your-appointment/
+- Refund & Cancellation Policy: https://thetattoohouse.com.au/refund-policy/
+- Gift Vouchers: https://thetattoohouse.com.au/gift-cards/
+- Flash Days: https://thetattoohouse.com.au/flash-days/
+- Tour Dates: https://thetattoohouse.com.au/tour-dates/
+- About The Studio: https://thetattoohouse.com.au/about/
+- Contact Us Portal: https://thetattoohouse.com.au/contact/
+- Editorial Blog Index: https://thetattoohouse.com.au/blog/
+- Privacy Policy: https://thetattoohouse.com.au/privacy/
+- Terms & Conditions: https://thetattoohouse.com.au/terms/
 
 ## Resident Artist Profiles
-- Sami Grace Atkins (Lead Artist & Owner): https://thetattoohouse.com/artists/sami-grace-atkins/
-- Mikaela Atkins (Senior Resident Artist): https://thetattoohouse.com/artists/mikaela-atkins/
-- Shannon Cooney (Resident Artist & Body Piercer): https://thetattoohouse.com/artists/shannon-cooney/
+- Sami Grace Atkins (Lead Artist & Owner): https://thetattoohouse.com.au/artists/sami-grace-atkins/
+- Mikaela Atkins (Senior Resident Artist): https://thetattoohouse.com.au/artists/mikaela-atkins/
+- Shannon Cooney (Resident Artist & Body Piercer): https://thetattoohouse.com.au/artists/shannon-cooney/
 
 ## Individual Tattoo & Piercing Service Pages
-- Black & Grey Tattoo: https://thetattoohouse.com/services/black-and-grey-tattoo/
-- Realism Tattoo: https://thetattoohouse.com/services/realism-tattoo/
-- Japanese Tattoo: https://thetattoohouse.com/services/japanese-tattoo/
-- Fine Line Tattoo: https://thetattoohouse.com/services/fine-line-tattoo/
-- Traditional Tattoo: https://thetattoohouse.com/services/traditional-tattoo/
-- Oriental Tattoo: https://thetattoohouse.com/services/oriental-tattoo/
-- Lettering Tattoo: https://thetattoohouse.com/services/lettering-tattoo/
-- Anime & Pop Culture Tattoo: https://thetattoohouse.com/services/anime-pop-culture-tattoo/
-- Illustrative Tattoo: https://thetattoohouse.com/services/illustrative-tattoo/
-- Portrait Tattoo: https://thetattoohouse.com/services/portrait-tattoo/
-- Microrealism Tattoo: https://thetattoohouse.com/services/microrealism-tattoo/
-- Colour Tattoo: https://thetattoohouse.com/services/colour-tattoo/
-- Cover-Ups & Reworks: https://thetattoohouse.com/services/cover-ups-reworks/
-- Custom Design Tattoo: https://thetattoohouse.com/services/custom-design-tattoo/
-- Ear Lobe Piercing: https://thetattoohouse.com/services/ear-lobe-piercing/
-- Helix & Cartilage Piercing: https://thetattoohouse.com/services/helix-cartilage-piercing/
-- Conch Piercing: https://thetattoohouse.com/services/conch-piercing/
-- Daith Piercing: https://thetattoohouse.com/services/daith-piercing/
-- Tragus Piercing: https://thetattoohouse.com/services/tragus-piercing/
-- Industrial Piercing: https://thetattoohouse.com/services/industrial-piercing/
-- Nose & Septum Piercing: https://thetattoohouse.com/services/nose-septum-piercing/
-- Lip & Facial Piercing: https://thetattoohouse.com/services/lip-facial-piercing/
-- Body & Navel Piercing: https://thetattoohouse.com/services/body-navel-piercing/
+- Black & Grey Tattoo: https://thetattoohouse.com.au/services/black-and-grey-tattoo/
+- Realism Tattoo: https://thetattoohouse.com.au/services/realism-tattoo/
+- Japanese Tattoo: https://thetattoohouse.com.au/services/japanese-tattoo/
+- Fine Line Tattoo: https://thetattoohouse.com.au/services/fine-line-tattoo/
+- Traditional Tattoo: https://thetattoohouse.com.au/services/traditional-tattoo/
+- Oriental Tattoo: https://thetattoohouse.com.au/services/oriental-tattoo/
+- Lettering Tattoo: https://thetattoohouse.com.au/services/lettering-tattoo/
+- Anime & Pop Culture Tattoo: https://thetattoohouse.com.au/services/anime-pop-culture-tattoo/
+- Illustrative Tattoo: https://thetattoohouse.com.au/services/illustrative-tattoo/
+- Portrait Tattoo: https://thetattoohouse.com.au/services/portrait-tattoo/
+- Microrealism Tattoo: https://thetattoohouse.com.au/services/microrealism-tattoo/
+- Colour Tattoo: https://thetattoohouse.com.au/services/colour-tattoo/
+- Cover-Ups & Reworks: https://thetattoohouse.com.au/services/cover-ups-reworks/
+- Custom Design Tattoo: https://thetattoohouse.com.au/services/custom-design-tattoo/
+- Ear Lobe Piercing: https://thetattoohouse.com.au/services/ear-lobe-piercing/
+- Helix & Cartilage Piercing: https://thetattoohouse.com.au/services/helix-cartilage-piercing/
+- Conch Piercing: https://thetattoohouse.com.au/services/conch-piercing/
+- Daith Piercing: https://thetattoohouse.com.au/services/daith-piercing/
+- Tragus Piercing: https://thetattoohouse.com.au/services/tragus-piercing/
+- Industrial Piercing: https://thetattoohouse.com.au/services/industrial-piercing/
+- Nose & Septum Piercing: https://thetattoohouse.com.au/services/nose-septum-piercing/
+- Lip & Facial Piercing: https://thetattoohouse.com.au/services/lip-facial-piercing/
+- Body & Navel Piercing: https://thetattoohouse.com.au/services/body-navel-piercing/
 
 ## Editorial Blog Articles
-- Preparing for Your First Tattoo in Bundaberg QLD: https://thetattoohouse.com/blog/preparing-for-your-first-tattoo-bundaberg/
-- Mobile Tattoo Artist Services Australia-Wide: https://thetattoohouse.com/blog/mobile-tattoo-artist-services-australia-wide/
-- Tattoo & Piercing Aftercare Timeline (Days 1–42): https://thetattoohouse.com/blog/tattoo-piercing-aftercare-timeline-days-1-to-42/
-- Fine-Line vs Black & Grey Realism: https://thetattoohouse.com/blog/fine-line-vs-black-grey-realism-choosing-style/
+- Preparing for Your First Tattoo in Bundaberg QLD: https://thetattoohouse.com.au/blog/preparing-for-your-first-tattoo-bundaberg/
+- Mobile Tattoo Artist Services Australia-Wide: https://thetattoohouse.com.au/blog/mobile-tattoo-artist-services-australia-wide/
+- Tattoo & Piercing Aftercare Timeline (Days 1–42): https://thetattoohouse.com.au/blog/tattoo-piercing-aftercare-timeline-days-1-to-42/
+- Fine-Line vs Black & Grey Realism: https://thetattoohouse.com.au/blog/fine-line-vs-black-grey-realism-choosing-style/

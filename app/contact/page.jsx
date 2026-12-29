@@ -56,13 +56,13 @@ export default function ContactPage() {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://thetattoohouse.com/'
+            item: `https://${SITE.domain}/`
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Contact Us',
-            item: 'https://thetattoohouse.com/contact/'
+            item: `https://${SITE.domain}/contact/`
           }
         ]
       },
@@ -70,14 +70,14 @@ export default function ContactPage() {
         '@type': 'ContactPage',
         name: 'Contact The Tattoo House',
         description: 'Get in touch with The Tattoo House. Studio visits at 75 Bourbong St, Bundaberg QLD and mobile tattoo & piercing sessions Australia-wide.',
-        url: 'https://thetattoohouse.com/contact/'
+        url: `https://${SITE.domain}/contact/`
       },
       {
         '@type': 'TattooParlor',
         name: SITE.name,
         telephone: SITE.phone,
         email: SITE.email,
-        url: 'https://thetattoohouse.com',
+        url: `https://${SITE.domain}`,
         priceRange: '$$$',
         address: {
           '@type': 'PostalAddress',

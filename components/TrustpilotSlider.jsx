@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, CheckCircle, MapPin, Sparkles, Star } from '
 import TrustpilotStars, { TrustpilotLogoMark } from './TrustpilotStars';
 import TrustpilotModal from './TrustpilotModal';
 import { REVIEWS, REVIEW_STATS } from '@/src/data/reviews';
+import { SITE } from '@/src/config/site';
 
 export default function TrustpilotSlider() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -61,8 +62,8 @@ export default function TrustpilotSlider() {
   const trustpilotSchema = {
     "@context": "https://schema.org",
     "@type": "TattooParlor",
-    "name": "The Tattoo House",
-    "image": "https://thetattoohouse.com/assets/aistudio/the_tattoo_house_logo_5412cadc.jpg",
+    "name": SITE.name,
+    "image": `https://${SITE.domain}${SITE.logo}`,
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "75 Bourbong St",

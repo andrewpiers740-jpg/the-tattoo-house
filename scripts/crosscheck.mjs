@@ -78,10 +78,11 @@ if (fs.existsSync(siteConfigPath)) {
   check('site.js exports TATTOO_SERVICES', content.includes('export const TATTOO_SERVICES'));
   check('site.js exports PIERCING_SERVICES', content.includes('export const PIERCING_SERVICES'));
   check('site.js exports PIERCING_PRICE_MENU', content.includes('PIERCING_PRICE_MENU'));
-  check('site.js has domain thetattoohouse.com', content.includes('thetattoohouse.com'));
+  check('site.js has domain thetattoohouse.com.au', /domain:\s*["']thetattoohouse\.com\.au["']/.test(content));
+  check('site.js has no bare .com domain references', !/thetattoohouse\.com(?!\.au)/i.test(content));
   check('site.js has Trustpilot rating 4.9', /rating:\s*4\.9/.test(content));
-  check('site.js uses booking@thetattoohouse.com', content.includes('booking@thetattoohouse.com'));
-  check('site.js has no stale book@thetattoohouse.com', !content.includes('book@thetattoohouse.com'));
+  check('site.js uses booking@thetattoohouse.com.au', content.includes('booking@thetattoohouse.com.au'));
+  check('site.js has no stale book@ prefix email', !/book@thetattoohouse/i.test(content));
 }
 
 // 4. Check Contact API exists

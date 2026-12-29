@@ -78,7 +78,7 @@ export function orderConfirmationEmail(order) {
     </table>
 
     <p style="margin-top: 25px;">To view your secure payment instructions, click below:</p>
-    <a href="${process.env.APP_URL || 'https://thetattoohouse.com'}/order/payment-details/?order=${order.id}" class="button">View Payment Details & Reference</a>
+    <a href="${process.env.APP_URL || `https://${SITE.domain}`}/order/payment-details/?order=${order.id}" class="button">View Payment Details & Reference</a>
 
     <p style="margin-top: 30px; font-size: 13px; color: #52525b;">If you have any questions, reply to this email or message us on WhatsApp at <strong>${SITE.phone}</strong>.</p>
   `;
@@ -97,7 +97,7 @@ ${paymentBlob}
     </div>
 
     <p>Once paid, please upload your receipt screenshot on our portal:</p>
-    <a href="${process.env.APP_URL || 'https://thetattoohouse.com'}/order/confirm-payment/?order=${order.id}" class="button">Confirm Payment Receipt</a>
+    <a href="${process.env.APP_URL || `https://${SITE.domain}`}/order/confirm-payment/?order=${order.id}" class="button">Confirm Payment Receipt</a>
   `;
 
   return lightEmailShell({ title: `Payment Details for ${order.id}`, content });
