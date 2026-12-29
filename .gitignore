@@ -1,0 +1,11 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Duplicate copy of the project, kept locally only
+/the-tattoo-house-main/
+*.tsbuildinfo
