@@ -1,3 +1,5 @@
+import FaqSection from '@/components/FaqSection';
+import { PAGE_FAQS } from '@/src/data/pageFaqs';
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
 import { buildMetadata } from '@/lib/seo';
@@ -67,6 +69,7 @@ export default function PrivacyPage() {
         </div>
 
       </div>
+      <FaqSection breadcrumb="Privacy Policy" path="/privacy/" {...PAGE_FAQS['/privacy/']} showDate={false} webPage={false} />
     </div>
   );
 }

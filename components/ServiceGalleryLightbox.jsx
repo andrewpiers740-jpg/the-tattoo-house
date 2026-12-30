@@ -10,18 +10,19 @@ export default function ServiceGalleryLightbox({ gallery = [], styleName = '' })
 
   return (
     <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
         {gallery.map((item, idx) => (
-          <div
+          <button
+            type="button"
             key={idx}
             onClick={() => setActiveImage(item)}
-            className="group relative aspect-[4/5] bg-black rounded-xl overflow-hidden cursor-pointer border border-white/[0.08] hover:border-[#F5C542]/60 transition-all shadow-xl"
+            className="group relative block w-full text-left aspect-[4/5] bg-black rounded-xl overflow-hidden cursor-pointer border border-white/[0.08] hover:border-[#F5C542]/60 transition-all shadow-xl"
           >
             <Image
               src={item.image}
-              alt={`${item.title} by ${item.artist} - The Tattoo House`}
+              alt={item.alt}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 1024px) 50vw, 33vw"
               className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
               referrerPolicy="no-referrer"
             />
@@ -31,15 +32,15 @@ export default function ServiceGalleryLightbox({ gallery = [], styleName = '' })
               <ZoomIn className="w-4 h-4 text-[#F5C542]" />
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4">
-              <h4 className="text-sm font-bold text-white uppercase font-serif tracking-wide drop-shadow-md">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
+              <h3 className="text-xs sm:text-sm font-bold text-white uppercase font-serif tracking-wide drop-shadow-md">
                 {item.title}
-              </h4>
-              <p className="text-xs text-[#F5C542] drop-shadow-md">
-                Artist: {item.artist}
+              </h3>
+              <p className="text-[10px] sm:text-xs text-[#F5C542] drop-shadow-md">
+                {item.note || (item.credit ? `Photo: ${item.credit} / Unsplash` : 'The Tattoo House portfolio')}
               </p>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
@@ -66,8 +67,9 @@ export default function ServiceGalleryLightbox({ gallery = [], styleName = '' })
             <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full bg-black">
               <Image
                 src={activeImage.image}
-                alt={activeImage.title}
+                alt={activeImage.alt}
                 fill
+                sizes="(max-width: 896px) 100vw, 896px"
                 className="object-contain"
                 referrerPolicy="no-referrer"
               />
@@ -79,11 +81,11 @@ export default function ServiceGalleryLightbox({ gallery = [], styleName = '' })
                   {activeImage.title}
                 </h3>
                 <p className="text-xs text-[#9CA3AF]">
-                  Executed by <span className="text-[#F5C542] font-semibold">{activeImage.artist}</span> at The Tattoo House ({styleName})
+                  {activeImage.note || (activeImage.credit ? `Reference photo: ${activeImage.credit} / Unsplash` : 'The Tattoo House portfolio')} ({styleName})
                 </p>
               </div>
               <a
-                href={`/booking/?service=${encodeURIComponent(styleName)}`}
+                href={`/book-tattoo-studio-near-me/?service=${encodeURIComponent(styleName)}`}
                 className="inline-flex items-center gap-2 bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-6 py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow"
               >
                 <span>Book Similar Piece</span>

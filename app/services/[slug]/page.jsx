@@ -1,3 +1,7 @@
+import PageGuide from '@/components/PageGuide';
+import FaqSection from '@/components/FaqSection';
+import { getServiceFaqs } from '@/src/data/pageFaqs';
+import { SERVICE_SEO } from '@/src/data/serviceGuides';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -39,17 +43,13 @@ export async function generateMetadata({ params }) {
     });
   }
 
-  const candidateTitle = `${service.name} | The Tattoo House Bundaberg`;
-  const pageTitle =
-    candidateTitle.length <= 60 ? candidateTitle : `${service.name} | The Tattoo House`;
-  const rawDesc = `${service.shortDesc} Appointment-only at The Tattoo House, Bundaberg QLD & mobile Australia-wide.`;
-  const metaDesc = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trim()}...` : rawDesc;
+  const seo = SERVICE_SEO[service.slug];
 
   return buildMetadata({
-    title: pageTitle,
-    description: metaDesc,
+    title: seo.title,
+    description: seo.description,
     path: `/services/${service.slug}/`,
-    image: service.coverImage || '/images/studio_luxury_interior.jpg',
+    image: service.coverImage || '/images/og-studio.jpg',
   });
 }
 
@@ -62,9 +62,9 @@ export default async function ServiceDetailPage({ params }) {
   }
 
   const isPiercing = service.category === 'Piercing';
-  const parentHubHref = isPiercing ? '/piercing-services/' : '/tattoo-services/';
+  const parentHubHref = isPiercing ? '/piercing-studio-near-me/' : '/tattoo-near-me/';
   const parentHubLabel = isPiercing ? 'PIERCING SERVICES' : 'TATTOO SERVICES';
-  const bookingUrl = `/booking/?service=${encodeURIComponent(service.name)}`;
+  const bookingUrl = `/book-tattoo-studio-near-me/?service=${encodeURIComponent(service.name)}`;
 
   // JSON-LD Structured Data
   const jsonLd = {
@@ -140,16 +140,17 @@ export default async function ServiceDetailPage({ params }) {
         {/* Full-bleed background photo */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={service.coverImage || '/images/studio_luxury_interior.jpg'}
-            alt={`${service.name} Banner - The Tattoo House`}
+            src={service.coverImage || '/images/og-studio.jpg'}
+            alt={service.coverAlt || ''}
             fill
+            sizes="100vw"
             priority
-            className="object-cover object-center scale-105 filter brightness-50"
+            className="object-cover object-center brightness-90"
             referrerPolicy="no-referrer"
           />
           {/* Measured multi-layer dark scrim */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-black/30" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
@@ -165,12 +166,12 @@ export default async function ServiceDetailPage({ params }) {
 
             {/* Primary Page Heading */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase font-serif tracking-tight text-white leading-tight">
-              {service.heroTitle || `${service.name.toUpperCase()} IN BUNDABERG & AUSTRALIA-WIDE`}
+              {SERVICE_SEO[service.slug].h1}
             </h1>
 
             {/* 2-line explanation */}
             <p className="text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed font-normal max-w-2xl">
-              {service.heroSubtitle || service.shortDesc}
+              {SERVICE_SEO[service.slug].sub} {service.heroSubtitle || service.shortDesc}
             </p>
 
             {/* Dual CTAs */}
@@ -185,7 +186,7 @@ export default async function ServiceDetailPage({ params }) {
               </Link>
 
               <Link
-                href="/artists/"
+                href="/tattoo-artists-near-me/"
                 className="inline-flex items-center justify-center gap-2 bg-[#12141A]/80 hover:bg-white/10 text-white border border-white/20 font-bold px-7 py-4 rounded-xl text-xs uppercase tracking-widest transition"
               >
                 <span>FIND YOUR ARTIST</span>
@@ -227,9 +228,9 @@ export default async function ServiceDetailPage({ params }) {
               <span className="text-[10px] font-mono text-[#F5C542] uppercase tracking-wider block">
                 Standard-Setting
               </span>
-              <h3 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
+              <h2 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
                 LICENSED QLD STUDIO
-              </h3>
+              </h2>
               <p className="text-xs text-[#9CA3AF] leading-relaxed">
                 Hospital-grade autoclave sterilization, single-use barrier wraps, and medical infection control.
               </p>
@@ -239,9 +240,9 @@ export default async function ServiceDetailPage({ params }) {
               <span className="text-[10px] font-mono text-[#F5C542] uppercase tracking-wider block">
                 Zero Walk-Ins
               </span>
-              <h3 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
+              <h2 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
                 STRICTLY APPOINTMENT ONLY
-              </h3>
+              </h2>
               <p className="text-xs text-[#9CA3AF] leading-relaxed">
                 100% uninterrupted artist focus on your piece without distractions or crowded lobbies.
               </p>
@@ -251,9 +252,9 @@ export default async function ServiceDetailPage({ params }) {
               <span className="text-[10px] font-mono text-[#F5C542] uppercase tracking-wider block">
                 Local Flagship
               </span>
-              <h3 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
+              <h2 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
                 BUNDABERG SINCE 2022
-              </h3>
+              </h2>
               <p className="text-xs text-[#9CA3AF] leading-relaxed">
                 Permanent flagship at 75 Bourbong St with mobile touring artists servicing clients Australia-wide.
               </p>
@@ -263,9 +264,9 @@ export default async function ServiceDetailPage({ params }) {
               <span className="text-[10px] font-mono text-[#F5C542] uppercase tracking-wider block">
                 Clinical Rigor
               </span>
-              <h3 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
+              <h2 className="text-sm font-bold uppercase font-serif text-white tracking-wide">
                 SAME HYGIENE, EVERY SESSION
-              </h3>
+              </h2>
               <p className="text-xs text-[#9CA3AF] leading-relaxed">
                 Sterile single-use needles and the same hygiene protocols for both studio and mobile sessions.
               </p>
@@ -333,7 +334,7 @@ export default async function ServiceDetailPage({ params }) {
                 {service.relatedStyles?.map((rel, i) => (
                   <Link
                     key={i}
-                    href={`/services/${rel.slug}/`}
+                    href={getServiceBySlug(rel.slug) ? `/services/${rel.slug}/` : '/piercing-studio-near-me/'}
                     className="group block p-3.5 rounded-lg bg-[#0B0C10] border border-white/[0.06] hover:border-[#F5C542] transition"
                   >
                     <div className="flex items-center justify-between">
@@ -414,7 +415,7 @@ export default async function ServiceDetailPage({ params }) {
                     })()}
                   </div>
                   <Link
-                    href={`/booking/?service=${encodeURIComponent(service.name)}&type=${encodeURIComponent(type.title)}`}
+                    href={`/book-tattoo-studio-near-me/?service=${encodeURIComponent(service.name)}&type=${encodeURIComponent(type.title)}`}
                     className="text-xs font-bold text-[#F5C542] hover:text-white uppercase tracking-wider flex items-center gap-1"
                   >
                     <span>Request</span>
@@ -493,15 +494,17 @@ export default async function ServiceDetailPage({ params }) {
               CURATED PORTFOLIO
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold uppercase font-serif text-white tracking-wide">
-              RECENT {service.name.toUpperCase()} WORK
+              {service.category === 'Piercing' ? 'PLACEMENT & JEWELLERY IDEAS' : `${service.name.toUpperCase()} INSPIRATION`}
             </h2>
             <p className="text-xs sm:text-sm text-[#9CA3AF]">
-              Click any image to inspect high-resolution needle details and linework in the interactive viewer.
+              {service.category === 'Piercing'
+                ? 'Licensed reference photos to help you choose a placement and jewellery style. They do not show our clients.'
+                : 'Pieces from our studio portfolio. Select any photo to view it larger.'}
             </p>
           </div>
 
           <Link
-            href="/work/"
+            href="/tattoo-studios-near-me/"
             className="text-xs font-bold uppercase tracking-widest text-[#F5C542] hover:text-white transition flex items-center gap-1.5 shrink-0"
           >
             <span>VIEW ALL WORKS</span>
@@ -539,7 +542,7 @@ export default async function ServiceDetailPage({ params }) {
             </Link>
 
             <Link
-              href="/contact/"
+              href="/contact-tattoo-shop-bundaberg/"
               className="inline-flex items-center gap-2 text-zinc-300 hover:text-white text-xs uppercase tracking-widest px-6 py-4"
             >
               <span>Ask a Question First</span>
@@ -553,6 +556,8 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </div>
       </section>
+      <PageGuide path={`/services/${service.slug}/`} />
+      <FaqSection path={`/services/${service.slug}/`} {...getServiceFaqs(service)} />
     </div>
   );
 }

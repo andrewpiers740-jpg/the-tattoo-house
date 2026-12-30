@@ -1,8 +1,12 @@
 import type {NextConfig} from 'next';
+import { REDIRECTS } from './src/config/redirects.js';
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
+  async redirects() {
+    return REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

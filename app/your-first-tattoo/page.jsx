@@ -1,3 +1,7 @@
+import PageGuide from '@/components/PageGuide';
+import FaqAccordion from '@/components/FaqAccordion';
+import { LastUpdated } from '@/components/FaqSection';
+import { CONTENT_UPDATED } from '@/src/data/pageFaqs';
 import Link from 'next/link';
 import { ARTISTS, SITE } from '@/src/config/site';
 import { buildMetadata, SITE_URL } from '@/lib/seo';
@@ -12,22 +16,23 @@ import {
   CheckCircle2,
   MapPin,
 } from 'lucide-react';
+import PageBackdrop from '@/components/PageBackdrop';
 
 export const metadata = buildMetadata({
-  title: 'Your First Tattoo Guide | The Tattoo House Bundaberg',
+  title: 'First Tattoo Guide | Plan & Book With Confidence QLD',
   description:
-    'First-time tattoo guide covering styles, artist matching, pain & placement charts, $300 AUD deposit steps, QLD 18+ ID rules & aftercare tips.',
+    'Planning your first tattoo? Compare ideas, placements and pain, learn how deposits and QLD 18+ ID rules work, then book with a licensed artist.',
   path: '/your-first-tattoo/',
-  image: '/images/tattoo_fine_line_delicate.jpg',
+  image: '/images/og-first-tattoo.jpg',
 });
 
 const FIRST_TATTOO_FAQS = [
   {
     q: 'How much does a first tattoo cost at The Tattoo House?',
-    a: 'Fine line and micro pieces start from $120 AUD, while larger realism, Japanese, or custom projects are quoted by size, placement, and session time. Every confirmed booking requires a $300 AUD deposit credited toward your final balance. New clients can use code newbie for 5% off, or save 10% when paying via crypto.',
+    a: 'Fine line and micro pieces start from $150 AUD, while larger realism, Japanese, or custom projects are quoted by size, placement, and session time. Every confirmed booking requires a $300 AUD deposit credited toward your final balance. New clients can use code newbie for 5% off, or save 10% when paying via crypto.',
   },
   {
-    q: 'Do I need photo ID for my first tattoo in Queensland?',
+    q: 'Do I need photo ID to be tattooed in Queensland?',
     a: 'Yes. Under Section 19 of the Queensland Summary Offences Act 2005, you must be 18 years or older to be tattooed—even with parental consent. Every client must present valid, unexpired government-issued photographic ID on arrival.',
   },
   {
@@ -39,7 +44,7 @@ const FIRST_TATTOO_FAQS = [
     a: 'Yes. Our artists review every brief within 24–48 hours and always complete a stencil placement, proportion, and sizing check with you in the mirror before beginning your session.',
   },
   {
-    q: 'Can I book my first tattoo as a mobile visit outside Bundaberg?',
+    q: 'Can I book it as a mobile visit outside Bundaberg?',
     a: 'Yes. In addition to our flagship studio at 75 Bourbong St, Bundaberg QLD, we offer private Australia-wide mobile sessions with the same hospital-grade hygiene standards and quoted travel logistics.',
   },
 ];
@@ -146,9 +151,9 @@ export default function YourFirstTattooPage() {
           },
         },
         mainEntityOfPage: `${SITE_URL}/your-first-tattoo/`,
-        image: `${SITE_URL}/images/tattoo_fine_line_delicate.jpg`,
+        image: `${SITE_URL}/images/og-first-tattoo.jpg`,
         datePublished: '2026-01-15',
-        dateModified: '2026-12-28',
+        dateModified: CONTENT_UPDATED,
       },
       {
         '@type': 'FAQPage',
@@ -165,7 +170,8 @@ export default function YourFirstTattooPage() {
   };
 
   return (
-    <div className="bg-[#0B0C10] text-white min-h-screen py-16 px-4 sm:px-6 lg:px-8 selection:bg-[#F5C542] selection:text-black">
+    <div className="relative isolate bg-[#0B0C10] text-white min-h-screen py-16 px-4 sm:px-6 lg:px-8 selection:bg-[#F5C542] selection:text-black">
+      <PageBackdrop src="/images/first-tattoo-artist-sketching.webp" alt="Artist sketching a design for a first tattoo" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -185,10 +191,10 @@ export default function YourFirstTattooPage() {
             <span>FIRST-TIME CLIENT WELCOME GUIDE</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase font-serif tracking-tight text-white leading-tight">
-            YOUR FIRST TATTOO GUIDE
+            First Tattoo Guide: Ideas, Placement &amp; Booking
           </h1>
           <p className="text-[#9CA3AF] text-sm sm:text-base leading-relaxed">
-            Getting your first tattoo should feel calm, exciting, and completely unhurried. Whether
+            Your first tattoo should feel calm, exciting, and completely unhurried. Whether
             you are visiting our appointment-only flagship at {SITE.address} or booking our
             Australia-wide mobile service, here is everything you need to know to plan with
             confidence from your very first idea to healed artwork.
@@ -290,7 +296,7 @@ export default function YourFirstTattooPage() {
                     View Profile &rarr;
                   </Link>
                   <Link
-                    href={`/booking/?artist=${artist.slug}`}
+                    href={`/book-tattoo-studio-near-me/?artist=${artist.slug}`}
                     className="text-zinc-300 hover:text-white transition"
                   >
                     Book
@@ -426,11 +432,11 @@ export default function YourFirstTattooPage() {
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>
               Check our complete{' '}
-              <Link href="/preparing-for-your-appointment/" className="underline hover:text-white">
+              <Link href="/preparing-for-a-tattoo/" className="underline hover:text-white">
                 appointment checklist
               </Link>{' '}
               and{' '}
-              <Link href="/aftercare-guide/" className="underline hover:text-white">
+              <Link href="/tattoo-aftercare/" className="underline hover:text-white">
                 healing roadmap
               </Link>{' '}
               before you arrive.
@@ -441,19 +447,9 @@ export default function YourFirstTattooPage() {
         {/* FAQs */}
         <section className="space-y-6">
           <h2 className="text-2xl sm:text-3xl font-bold uppercase font-serif text-white text-center">
-            Common First-Tattoo Questions
+            Common Questions
           </h2>
-          <div className="space-y-4">
-            {FIRST_TATTOO_FAQS.map((faq) => (
-              <div
-                key={faq.q}
-                className="bg-[#12141A] border border-white/[0.08] rounded-xl p-6 space-y-2"
-              >
-                <h3 className="text-base font-bold text-white font-serif">{faq.q}</h3>
-                <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={FIRST_TATTOO_FAQS} />
         </section>
 
         {/* Direct CTAs */}
@@ -473,14 +469,14 @@ export default function YourFirstTattooPage() {
           </div>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
-              href="/tattoo-services/"
+              href="/tattoo-near-me/"
               className="inline-flex items-center justify-center gap-2 bg-black/70 hover:bg-white/10 text-white border border-white/20 font-bold px-8 py-4 rounded-xl text-xs uppercase tracking-widest transition"
             >
               <span>Explore Tattoo Styles</span>
               <ArrowRight className="w-4 h-4 text-[#F5C542]" />
             </Link>
             <Link
-              href="/booking/"
+              href="/book-tattoo-studio-near-me/"
               className="inline-flex items-center justify-center gap-2 bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-8 py-4 rounded-xl text-xs uppercase tracking-widest transition shadow-lg"
             >
               <Calendar className="w-4 h-4" />
@@ -499,6 +495,8 @@ export default function YourFirstTattooPage() {
           </div>
         </section>
       </div>
+      <PageGuide path="/your-first-tattoo/" />
+      <LastUpdated className="text-xs text-zinc-400 text-center pt-10" />
     </div>
   );
 }

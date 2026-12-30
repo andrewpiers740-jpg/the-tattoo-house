@@ -18,27 +18,27 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-semibold text-xs mb-4 uppercase tracking-widest font-serif">Services &amp; Booking</h4>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/tattoo-services/" className="hover:text-[#F5C542] transition">Tattoo Services</Link></li>
-            <li><Link href="/piercing-services/" className="hover:text-[#F5C542] transition">Piercing Services</Link></li>
-            <li><Link href="/artists/" className="hover:text-[#F5C542] transition">Resident Artists</Link></li>
-            <li><Link href="/booking/" className="hover:text-[#F5C542] transition">Book Appointment</Link></li>
-            <li><Link href="/flash-days/" className="hover:text-[#F5C542] transition">Flash Days</Link></li>
-            <li><Link href="/tour-dates/" className="hover:text-[#F5C542] transition">Mobile Tour Dates</Link></li>
+            <li><Link href="/tattoo-near-me/" className="hover:text-[#F5C542] transition">Tattoo Services</Link></li>
+            <li><Link href="/piercing-studio-near-me/" className="hover:text-[#F5C542] transition">Piercing Services</Link></li>
+            <li><Link href="/tattoo-artists-near-me/" className="hover:text-[#F5C542] transition">Resident Artists</Link></li>
+            <li><Link href="/book-tattoo-studio-near-me/" className="hover:text-[#F5C542] transition">Book Appointment</Link></li>
+            <li><Link href="/flash-tattoo/" className="hover:text-[#F5C542] transition">Flash Days</Link></li>
+            <li><Link href="/mobile-tattoo-artist-near-me/" className="hover:text-[#F5C542] transition">Mobile Tour Dates</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-white font-semibold text-xs mb-4 uppercase tracking-widest font-serif">Client Support</h4>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/about/" className="hover:text-[#F5C542] transition">The Studio (About Us)</Link></li>
+            <li><Link href="/about-the-tattoo-house/" className="hover:text-[#F5C542] transition">The Studio (About Us)</Link></li>
             <li><Link href="/your-first-tattoo/" className="hover:text-[#F5C542] transition">Your First Tattoo Guide</Link></li>
-            <li><Link href="/preparing-for-your-appointment/" className="hover:text-[#F5C542] transition">Preparing for Your Appointment</Link></li>
-            <li><Link href="/aftercare-guide/" className="hover:text-[#F5C542] transition">Aftercare &amp; Healing Guide</Link></li>
-            <li><Link href="/faq/" className="hover:text-[#F5C542] transition">Frequently Asked Questions</Link></li>
-            <li><Link href="/blog/" className="hover:text-[#F5C542] transition">Editorial Blog</Link></li>
-            <li><Link href="/gift-cards/" className="hover:text-[#F5C542] transition">Digital Gift Vouchers</Link></li>
+            <li><Link href="/preparing-for-a-tattoo/" className="hover:text-[#F5C542] transition">Preparing for Your Appointment</Link></li>
+            <li><Link href="/tattoo-aftercare/" className="hover:text-[#F5C542] transition">Aftercare &amp; Healing Guide</Link></li>
+            <li><Link href="/faq-how-much-do-tattoos-cost/" className="hover:text-[#F5C542] transition">Frequently Asked Questions</Link></li>
+            <li><Link href="/tattoo-ideas-and-meanings/" className="hover:text-[#F5C542] transition">Editorial Blog</Link></li>
+            <li><Link href="/tattoo-voucher/" className="hover:text-[#F5C542] transition">Digital Gift Vouchers</Link></li>
             <li><Link href="/refund-policy/" className="hover:text-[#F5C542] transition">Refund &amp; Cancellation Policy</Link></li>
-            <li><Link href="/contact/" className="hover:text-[#F5C542] transition">Contact Portal</Link></li>
+            <li><Link href="/contact-tattoo-shop-bundaberg/" className="hover:text-[#F5C542] transition">Contact Us</Link></li>
             <li><Link href="/admin/" className="hover:text-zinc-600 transition">Staff Admin Portal</Link></li>
           </ul>
         </div>

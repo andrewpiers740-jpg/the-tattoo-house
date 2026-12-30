@@ -1,5 +1,5 @@
 import { permanentRedirect } from 'next/navigation';
 
 export default function ShopRedirect() {
-  permanentRedirect('/gift-cards/');
+  permanentRedirect('/tattoo-voucher/');
 }

@@ -1,3 +1,5 @@
+import FaqSection from '@/components/FaqSection';
+import { PAGE_FAQS } from '@/src/data/pageFaqs';
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
 import { buildMetadata } from '@/lib/seo';
@@ -68,6 +70,7 @@ export default function TermsPage() {
         </div>
 
       </div>
+      <FaqSection breadcrumb="Terms & Conditions" path="/terms/" {...PAGE_FAQS['/terms/']} showDate={false} webPage={false} />
     </div>
   );
 }

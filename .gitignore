@@ -9,3 +9,6 @@ coverage/
 # Duplicate copy of the project, kept locally only
 /the-tattoo-house-main/
 *.tsbuildinfo
+
+# Keyword research, kept on this computer only (the GitHub repository is public)
+/docs/keywords/

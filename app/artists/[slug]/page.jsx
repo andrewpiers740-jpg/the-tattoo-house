@@ -1,7 +1,10 @@
+import PageGuide from '@/components/PageGuide';
+import FaqSection from '@/components/FaqSection';
+import { getArtistFaqs } from '@/src/data/pageFaqs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ARTISTS, SITE, WORK_GALLERY, ALL_DETAILED_SERVICES } from '@/src/config/site';
+import { ARTISTS, SITE, WORK_GALLERY, WORK_CATEGORY_PAGES, ALL_DETAILED_SERVICES } from '@/src/config/site';
 import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { REVIEWS } from '@/src/data/reviews';
 import TrustpilotStars from '@/components/TrustpilotStars';
@@ -16,21 +19,27 @@ import {
   Clock,
 } from 'lucide-react';
 
+const ARTIST_HEADING = {
+  'sami-grace-atkins-fine-line-tattoo-artist': 'Fine Line Tattoo Artist in Bundaberg',
+  'mikaela-atkins-realism-tattoo-artist': 'Realism Tattoo Artist in Bundaberg',
+  'shannon-cooney-piercers-near-me': 'Piercers Near Me: Bundaberg Piercer & Tattoo Artist',
+};
+
 const ARTIST_META = {
-  'sami-grace-atkins': {
-    title: 'Sami Grace Atkins | Lead Artist | The Tattoo House',
+  'sami-grace-atkins-fine-line-tattoo-artist': {
+    title: 'Fine Line Tattoo Artist Sami Grace Atkins | Book Now',
     description:
-      'Book with Sami Grace Atkins, owner & lead licensed artist at The Tattoo House Bundaberg. Specialising in fine line, black & grey realism & florals.',
+      'Book fine line tattoo artist Sami Grace Atkins, owner of The Tattoo House Bundaberg, for fine line, florals and black and grey realism.',
   },
-  'mikaela-atkins': {
-    title: 'Mikaela Atkins | Senior Artist | The Tattoo House',
+  'mikaela-atkins-realism-tattoo-artist': {
+    title: 'Realism Tattoo Artist Mikaela Atkins | Book Bundaberg',
     description:
-      'Book with Mikaela Atkins, senior resident artist at The Tattoo House Bundaberg. Master of colour realism, neotraditional & Japanese fusion.',
+      'Book realism tattoo artist Mikaela Atkins at The Tattoo House Bundaberg for colour realism, neotraditional and Japanese fusion pieces.',
   },
-  'shannon-cooney': {
-    title: 'Shannon Cooney | Artist & Piercer | The Tattoo House',
+  'shannon-cooney-piercers-near-me': {
+    title: 'Piercers Near Me | Book Shannon Cooney in Bundaberg',
     description:
-      'Book with Shannon Cooney at The Tattoo House Bundaberg. Specialist in American traditional, blackwork dotwork, cover-ups & body piercing.',
+      'Looking for piercers near me? Book Shannon Cooney in Bundaberg for body piercing, American traditional tattoos, blackwork and cover-ups.',
   },
 };
 
@@ -60,7 +69,7 @@ export async function generateMetadata({ params }) {
       meta?.description ||
       `${artist.bio} Strictly appointment-only at The Tattoo House, Bundaberg QLD & mobile Australia-wide.`,
     path: `/artists/${artist.slug}/`,
-    image: artist.image,
+    image: '/images/og-studio.jpg',
     type: 'profile',
   });
 }
@@ -73,7 +82,7 @@ export default async function ArtistProfilePage({ params }) {
     notFound();
   }
 
-  const artistWorks = WORK_GALLERY.filter((w) => w.artist === artist.name);
+  const artistWorks = WORK_GALLERY.filter((w) => w.artist === artist.name).slice(0, 12);
   const artistReviews = REVIEWS.filter((r) => r.artist === artist.name).slice(0, 3);
   const relatedServices = ALL_DETAILED_SERVICES.filter((s) =>
     s.types?.some((t) => t.artistSlug === artist.slug)
@@ -86,7 +95,7 @@ export default async function ArtistProfilePage({ params }) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Artists', item: `${SITE_URL}/artists/` },
+          { '@type': 'ListItem', position: 2, name: 'Artists', item: `${SITE_URL}/tattoo-artists-near-me/` },
           {
             '@type': 'ListItem',
             position: 3,
@@ -100,7 +109,6 @@ export default async function ArtistProfilePage({ params }) {
         name: artist.name,
         jobTitle: artist.role,
         description: artist.bio,
-        image: `${SITE_URL}${artist.image}`,
         url: `${SITE_URL}/artists/${artist.slug}/`,
         worksFor: {
           '@type': 'TattooParlor',
@@ -134,13 +142,13 @@ export default async function ArtistProfilePage({ params }) {
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#9CA3AF]">
               <Link href="/" className="hover:text-white transition">Home</Link>
               <span className="text-zinc-600">&gt;</span>
-              <Link href="/artists/" className="hover:text-white transition">Artists</Link>
+              <Link href="/tattoo-artists-near-me/" className="hover:text-white transition">Artists</Link>
               <span className="text-zinc-600">&gt;</span>
               <span className="text-[#F5C542]">{artist.name}</span>
             </div>
 
             <Link
-              href="/artists/"
+              href="/tattoo-artists-near-me/"
               className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-[#F5C542] transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -153,7 +161,7 @@ export default async function ArtistProfilePage({ params }) {
               <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl">
                 <Image
                   src={artist.image}
-                  alt={`${artist.name} — ${artist.role} at The Tattoo House`}
+                  alt={artist.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -172,6 +180,7 @@ export default async function ArtistProfilePage({ params }) {
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase font-serif tracking-tight text-white">
                   {artist.name}
+                  <span className="block text-lg sm:text-2xl text-[#F5C542] mt-3">{ARTIST_HEADING[artist.slug]}</span>
                 </h1>
                 <p className="text-sm font-semibold text-[#F5C542] tracking-wide uppercase">
                   {artist.role}
@@ -222,7 +231,7 @@ export default async function ArtistProfilePage({ params }) {
 
               <div className="flex flex-col sm:flex-row gap-4 pt-2">
                 <Link
-                  href={`/booking/?artist=${artist.slug}`}
+                  href={`/book-tattoo-studio-near-me/?artist=${artist.slug}`}
                   className="inline-flex items-center justify-center gap-2 bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-8 py-4 rounded-xl text-xs uppercase tracking-widest transition shadow-xl"
                 >
                   <Calendar className="w-4 h-4" />
@@ -230,7 +239,7 @@ export default async function ArtistProfilePage({ params }) {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/contact/"
+                  href="/contact-tattoo-shop-bundaberg/"
                   className="inline-flex items-center justify-center gap-2 bg-[#12141A] hover:bg-white/10 text-white border border-white/15 font-bold px-7 py-4 rounded-xl text-xs uppercase tracking-widest transition"
                 >
                   <span>Ask a Question</span>
@@ -254,7 +263,7 @@ export default async function ArtistProfilePage({ params }) {
               </h2>
             </div>
             <Link
-              href="/tattoo-services/"
+              href="/tattoo-near-me/"
               className="text-xs font-bold uppercase tracking-wider text-[#F5C542] hover:text-white transition"
             >
               View All Services &rarr;
@@ -303,7 +312,7 @@ export default async function ArtistProfilePage({ params }) {
               </h2>
             </div>
             <Link
-              href="/work/"
+              href="/tattoo-studios-near-me/"
               className="text-xs font-bold uppercase tracking-wider text-[#F5C542] hover:text-white transition"
             >
               Full Gallery &rarr;
@@ -312,14 +321,15 @@ export default async function ArtistProfilePage({ params }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {artistWorks.map((work) => (
-              <div
+              <Link
                 key={work.id}
-                className="bg-[#12141A] border border-white/[0.08] rounded-xl overflow-hidden shadow-xl"
+                href={`/services/${WORK_CATEGORY_PAGES[work.category]}/`}
+                className="block bg-[#12141A] border border-white/[0.08] hover:border-[#F5C542]/60 rounded-xl overflow-hidden shadow-xl transition"
               >
-                <div className="relative aspect-[4/3] bg-black">
+                <div className="relative aspect-[4/5] bg-black">
                   <Image
                     src={work.image}
-                    alt={`${work.title} by ${artist.name}`}
+                    alt={`${work.alt} by ${artist.name}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover"
@@ -334,7 +344,7 @@ export default async function ArtistProfilePage({ params }) {
                     {work.title}
                   </h3>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -397,7 +407,7 @@ export default async function ArtistProfilePage({ params }) {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
             <Link
-              href={`/booking/?artist=${artist.slug}`}
+              href={`/book-tattoo-studio-near-me/?artist=${artist.slug}`}
               className="inline-flex items-center justify-center gap-2 bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-8 py-4 rounded-xl text-xs uppercase tracking-widest transition"
             >
               <Calendar className="w-4 h-4" />
@@ -410,6 +420,8 @@ export default async function ArtistProfilePage({ params }) {
           </div>
         </div>
       </section>
+      <PageGuide path={`/artists/${artist.slug}/`} />
+      <FaqSection path={`/artists/${artist.slug}/`} {...getArtistFaqs(artist)} />
     </div>
   );
 }

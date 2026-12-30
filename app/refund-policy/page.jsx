@@ -1,5 +1,8 @@
+import FaqSection from '@/components/FaqSection';
+import { PAGE_FAQS } from '@/src/data/pageFaqs';
 import Link from 'next/link';
 import { SITE } from '@/src/config/site';
+import { customerWaLink } from '@/lib/whatsapp';
 import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { getMerchantReturnPolicySchema } from '@/lib/schema';
 import {
@@ -25,9 +28,7 @@ export const metadata = buildMetadata({
 });
 
 export default function RefundPolicyPage() {
-  const waHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
-    `Hi ${SITE.name}, I have a question regarding a reschedule or refund request.`
-  )}`;
+  const waHref = customerWaLink('Hi, I have a question regarding a reschedule or refund request.');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -258,7 +259,7 @@ export default function RefundPolicyPage() {
             <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
               <p>
                 Digital and physical gift vouchers purchased from {SITE.name} (available on our{' '}
-                <Link href="/gift-cards/" className="text-[#F5C542] underline hover:text-white">
+                <Link href="/tattoo-voucher/" className="text-[#F5C542] underline hover:text-white">
                   Gift Vouchers page
                 </Link>
                 ) are <strong className="text-white">non-refundable for cash</strong> and cannot be
@@ -389,14 +390,14 @@ export default function RefundPolicyPage() {
                   Terms &amp; Conditions &rarr;
                 </Link>
                 <Link
-                  href="/preparing-for-your-appointment/"
+                  href="/preparing-for-a-tattoo/"
                   className="hover:text-[#F5C542] transition"
                 >
                   Preparing for Your Appointment &rarr;
                 </Link>
               </div>
               <Link
-                href="/booking/"
+                href="/book-tattoo-studio-near-me/"
                 className="inline-flex items-center gap-2 bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-widest transition"
               >
                 <Calendar className="w-4 h-4" />
@@ -407,6 +408,7 @@ export default function RefundPolicyPage() {
           </section>
         </div>
       </div>
+      <FaqSection path="/refund-policy/" {...PAGE_FAQS['/refund-policy/']} showDate={false} webPage={false} />
     </div>
   );
 }

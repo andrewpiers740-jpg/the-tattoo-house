@@ -1,5 +1,5 @@
 import { permanentRedirect } from 'next/navigation';
 
 export default function WholesaleRedirect() {
-  permanentRedirect('/contact/');
+  permanentRedirect('/contact-tattoo-shop-bundaberg/');
 }

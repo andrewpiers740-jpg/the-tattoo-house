@@ -123,11 +123,9 @@ export default function PreparationChecklist({ phases, faqs }) {
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed border-t border-white/[0.06] pt-4">
-                    {faq.a}
-                  </div>
-                )}
+                <div hidden={!isOpen} className="px-6 pb-5 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed border-t border-white/[0.06] pt-4">
+                  {faq.a}
+                </div>
               </div>
             );
           })}

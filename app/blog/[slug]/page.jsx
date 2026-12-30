@@ -1,9 +1,14 @@
+import PageGuide from '@/components/PageGuide';
+import FaqSection from '@/components/FaqSection';
+import { BLOG_FAQS, CONTENT_UPDATED } from '@/src/data/pageFaqs';
 import { notFound } from 'next/navigation';
 import ArticleBody from '@/components/ArticleBody';
 import Link from 'next/link';
-import { BLOG_POSTS, SITE } from '@/src/config/site';
+import { SITE } from '@/src/config/site';
+import { BLOG_POSTS } from '@/src/data/blogPosts';
 import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { Calendar, User, ArrowLeft, Calendar as CalendarIcon } from 'lucide-react';
+import Image from 'next/image';
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
@@ -24,15 +29,11 @@ export async function generateMetadata({ params }) {
     });
   }
 
-  const baseTitle = post.title.split(':')[0].trim();
-  const titleCandidate = `${baseTitle} | The Tattoo House`;
-  const title =
-    titleCandidate.length <= 60 ? titleCandidate : `${baseTitle.slice(0, 42).trim()}... | The Tattoo House`;
   const description =
     post.excerpt.length > 158 ? `${post.excerpt.slice(0, 155).trim()}...` : post.excerpt;
 
   return buildMetadata({
-    title,
+    title: post.seoTitle,
     description,
     path: `/blog/${post.slug}/`,
     type: 'article',
@@ -52,8 +53,9 @@ export default async function BlogPostPage({ params }) {
     "@type": "Article",
     "headline": post.title,
     "description": post.excerpt,
+    "image": `${SITE_URL}${post.image}`,
     "author": {
-      "@type": "Person",
+      "@type": post.author === SITE.name ? "Organization" : "Person",
       "name": post.author
     },
     "publisher": {
@@ -65,6 +67,7 @@ export default async function BlogPostPage({ params }) {
       }
     },
     "datePublished": new Date(`${post.date} UTC`).toISOString().slice(0, 10),
+    "dateModified": CONTENT_UPDATED,
     "mainEntityOfPage": `${SITE_URL}/blog/${post.slug}/`
   };
 
@@ -82,7 +85,7 @@ export default async function BlogPostPage({ params }) {
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": `${SITE_URL}/blog/`
+        "item": `${SITE_URL}/tattoo-ideas-and-meanings/`
       },
       {
         "@type": "ListItem",
@@ -108,7 +111,7 @@ export default async function BlogPostPage({ params }) {
         
         {/* Back Link */}
         <div>
-          <Link href="/blog/" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5C542] hover:underline">
+          <Link href="/tattoo-ideas-and-meanings/" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5C542] hover:underline">
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Editorial Blog</span>
           </Link>
@@ -135,6 +138,13 @@ export default async function BlogPostPage({ params }) {
           </h1>
         </div>
 
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-black">
+          <Image src={post.image} alt={post.imageAlt} fill priority sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
+        </div>
+        {post.imageCredit && (
+          <p className="!mt-3 text-xs text-zinc-400">Reference photo: {post.imageCredit} / Unsplash</p>
+        )}
+
         {/* Article Body */}
         <div className="bg-[#12141A] border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl space-y-6 text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
           <div className="space-y-4">
@@ -143,19 +153,19 @@ export default async function BlogPostPage({ params }) {
 
           <div className="pt-8 border-t border-white/10 flex flex-wrap gap-4">
             <Link 
-              href="/tattoo-services/" 
+              href="/tattoo-near-me/" 
               className="bg-black/60 border border-white/10 text-white hover:border-[#F5C542] px-4 py-2 rounded-lg text-xs font-bold uppercase"
             >
               Explore Tattoo Services →
             </Link>
             <Link 
-              href="/piercing-services/" 
+              href="/piercing-studio-near-me/" 
               className="bg-black/60 border border-white/10 text-white hover:border-[#F5C542] px-4 py-2 rounded-lg text-xs font-bold uppercase"
             >
               Explore Piercing Services →
             </Link>
             <Link 
-              href="/aftercare-guide/" 
+              href="/tattoo-aftercare/" 
               className="bg-black/60 border border-white/10 text-white hover:border-[#F5C542] px-4 py-2 rounded-lg text-xs font-bold uppercase"
             >
               Read Aftercare Guide →
@@ -165,10 +175,10 @@ export default async function BlogPostPage({ params }) {
 
         {/* Booking CTA Box */}
         <div className="bg-[#12141A] border border-[#F5C542]/30 rounded-2xl p-8 text-center space-y-4 shadow-xl">
-          <h3 className="text-xl font-bold uppercase font-serif text-white">Ready to Book Your Session?</h3>
+          <h2 className="text-xl font-bold uppercase font-serif text-white">Ready to Book Your Session?</h2>
           <p className="text-xs text-[#9CA3AF]">Strictly appointment-only. $300 AUD deposit required to secure your appointment.</p>
           <Link 
-            href="/booking/"
+            href="/book-tattoo-studio-near-me/"
             className="inline-flex items-center gap-2 bg-[#F5C542] hover:bg-[#e0b238] text-black font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition"
           >
             <CalendarIcon className="w-4 h-4" />
@@ -177,6 +187,8 @@ export default async function BlogPostPage({ params }) {
         </div>
 
       </div>
+      <PageGuide path={`/blog/${post.slug}/`} />
+      <FaqSection path={`/blog/${post.slug}/`} title="Your Questions, Answered" items={post.faqs ?? BLOG_FAQS[post.slug]} webPage={false} />
     </div>
   );
 }

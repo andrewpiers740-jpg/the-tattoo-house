@@ -1,0 +1,31 @@
+# AI search and citation bots: allowed to crawl, except private routes
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /order/
+Disallow: /api/
+
+# AI training crawlers and tokens: not allowed to train on site content
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: __usage_ai-training
+Disallow: /
+
+# Everyone else
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /order/
+Disallow: /api/
+
+Sitemap: https://thetattoohouse.com.au/sitemap.xml

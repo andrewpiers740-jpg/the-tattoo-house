@@ -11,59 +11,99 @@
 
 ## Primary Indexable Routes (trailingSlash: true)
 - Homepage: https://thetattoohouse.com.au/
-- Tattoo Services Style Hub: https://thetattoohouse.com.au/tattoo-services/
-- Piercing Services Hub & Pricing Menu: https://thetattoohouse.com.au/piercing-services/
-- All Services Hub: https://thetattoohouse.com.au/services/
-- Resident Artists Hub: https://thetattoohouse.com.au/artists/
-- Selected Portfolio Work: https://thetattoohouse.com.au/work/
-- Studio & Mobile Australia-Wide: https://thetattoohouse.com.au/studio-mobile/
-- Secure Booking Gateway: https://thetattoohouse.com.au/booking/
-- FAQ Knowledge Base: https://thetattoohouse.com.au/faq/
-- Aftercare & Healing Guide: https://thetattoohouse.com.au/aftercare-guide/
+- Tattoo Services Style Hub: https://thetattoohouse.com.au/tattoo-near-me/
+- Piercing Services Hub & Pricing Menu: https://thetattoohouse.com.au/piercing-studio-near-me/
+- All Services Hub: https://thetattoohouse.com.au/body-piercing-and-tattoo-near-me/
+- Resident Artists Hub: https://thetattoohouse.com.au/tattoo-artists-near-me/
+- Selected Portfolio Work: https://thetattoohouse.com.au/tattoo-studios-near-me/
+- Studio & Mobile Australia-Wide: https://thetattoohouse.com.au/mobile-tattoo-artist/
+- Secure Booking Gateway: https://thetattoohouse.com.au/book-tattoo-studio-near-me/
+- FAQ Knowledge Base: https://thetattoohouse.com.au/faq-how-much-do-tattoos-cost/
+- Aftercare & Healing Guide: https://thetattoohouse.com.au/tattoo-aftercare/
 - Your First Tattoo Guide: https://thetattoohouse.com.au/your-first-tattoo/
-- Preparing for Your Appointment: https://thetattoohouse.com.au/preparing-for-your-appointment/
+- Preparing for Your Appointment: https://thetattoohouse.com.au/preparing-for-a-tattoo/
 - Refund & Cancellation Policy: https://thetattoohouse.com.au/refund-policy/
-- Gift Vouchers: https://thetattoohouse.com.au/gift-cards/
-- Flash Days: https://thetattoohouse.com.au/flash-days/
-- Tour Dates: https://thetattoohouse.com.au/tour-dates/
-- About The Studio: https://thetattoohouse.com.au/about/
-- Contact Us Portal: https://thetattoohouse.com.au/contact/
-- Editorial Blog Index: https://thetattoohouse.com.au/blog/
+- Gift Vouchers: https://thetattoohouse.com.au/tattoo-voucher/
+- Flash Days: https://thetattoohouse.com.au/flash-tattoo/
+- Tour Dates: https://thetattoohouse.com.au/mobile-tattoo-artist-near-me/
+- About The Studio: https://thetattoohouse.com.au/about-the-tattoo-house/
+- Contact Us: https://thetattoohouse.com.au/contact-tattoo-shop-bundaberg/
+- Editorial Blog Index: https://thetattoohouse.com.au/tattoo-ideas-and-meanings/
 - Privacy Policy: https://thetattoohouse.com.au/privacy/
 - Terms & Conditions: https://thetattoohouse.com.au/terms/
 
 ## Resident Artist Profiles
-- Sami Grace Atkins (Lead Artist & Owner): https://thetattoohouse.com.au/artists/sami-grace-atkins/
-- Mikaela Atkins (Senior Resident Artist): https://thetattoohouse.com.au/artists/mikaela-atkins/
-- Shannon Cooney (Resident Artist & Body Piercer): https://thetattoohouse.com.au/artists/shannon-cooney/
+- Sami Grace Atkins (Lead Artist & Owner): https://thetattoohouse.com.au/artists/sami-grace-atkins-fine-line-tattoo-artist/
+- Mikaela Atkins (Senior Resident Artist): https://thetattoohouse.com.au/artists/mikaela-atkins-realism-tattoo-artist/
+- Shannon Cooney (Resident Artist & Body Piercer): https://thetattoohouse.com.au/artists/shannon-cooney-piercers-near-me/
 
 ## Individual Tattoo & Piercing Service Pages
-- Black & Grey Tattoo: https://thetattoohouse.com.au/services/black-and-grey-tattoo/
+- Black & Grey Tattoo: https://thetattoohouse.com.au/services/black-and-grey-realism-tattoos/
 - Realism Tattoo: https://thetattoohouse.com.au/services/realism-tattoo/
-- Japanese Tattoo: https://thetattoohouse.com.au/services/japanese-tattoo/
-- Fine Line Tattoo: https://thetattoohouse.com.au/services/fine-line-tattoo/
-- Traditional Tattoo: https://thetattoohouse.com.au/services/traditional-tattoo/
+- Japanese Tattoo: https://thetattoohouse.com.au/services/japanese-tattoo-artist/
+- Fine Line Tattoo: https://thetattoohouse.com.au/services/fine-line-tattoos/
+- Traditional Tattoo: https://thetattoohouse.com.au/services/american-traditional-tattoo-artists/
 - Oriental Tattoo: https://thetattoohouse.com.au/services/oriental-tattoo/
-- Lettering Tattoo: https://thetattoohouse.com.au/services/lettering-tattoo/
-- Anime & Pop Culture Tattoo: https://thetattoohouse.com.au/services/anime-pop-culture-tattoo/
+- Lettering Tattoo: https://thetattoohouse.com.au/services/script-tattoo/
+- Anime & Pop Culture Tattoo: https://thetattoohouse.com.au/services/anime-tattoo-studios-near-me/
 - Illustrative Tattoo: https://thetattoohouse.com.au/services/illustrative-tattoo/
-- Portrait Tattoo: https://thetattoohouse.com.au/services/portrait-tattoo/
-- Microrealism Tattoo: https://thetattoohouse.com.au/services/microrealism-tattoo/
+- Portrait Tattoo: https://thetattoohouse.com.au/services/portrait-tattoos/
+- Microrealism Tattoo: https://thetattoohouse.com.au/services/micro-realism-tattoo/
 - Colour Tattoo: https://thetattoohouse.com.au/services/colour-tattoo/
-- Cover-Ups & Reworks: https://thetattoohouse.com.au/services/cover-ups-reworks-tattoo/
-- Custom Design Tattoo: https://thetattoohouse.com.au/services/custom-design-tattoo/
+- Cover-Ups & Reworks: https://thetattoohouse.com.au/services/cover-up-tattoo-artist/
+- Custom Design Tattoo: https://thetattoohouse.com.au/services/custom-tattoo-artist/
 - Ear Lobe Piercing: https://thetattoohouse.com.au/services/ear-lobe-piercing/
-- Helix & Cartilage Piercing: https://thetattoohouse.com.au/services/helix-cartilage-piercing/
-- Conch Piercing: https://thetattoohouse.com.au/services/conch-piercing/
+- Helix & Cartilage Piercing: https://thetattoohouse.com.au/services/helix-cartilage-piercings/
+- Conch Piercing: https://thetattoohouse.com.au/services/conch-piercings/
 - Daith Piercing: https://thetattoohouse.com.au/services/daith-piercing/
 - Septum Piercing: https://thetattoohouse.com.au/services/septum-piercing/
-- Nostril Piercing: https://thetattoohouse.com.au/services/nostril-piercing/
-- Navel Piercing: https://thetattoohouse.com.au/services/navel-piercing/
-- Microdermal & Surface Piercing: https://thetattoohouse.com.au/services/microdermal-surface-piercing/
-- Jewellery Styling & Downsizing: https://thetattoohouse.com.au/services/jewellery-styling-downsizing/
+- Nostril Piercing: https://thetattoohouse.com.au/services/nose-piercing/
+- Navel Piercing: https://thetattoohouse.com.au/services/belly-button-piercing/
+- Microdermal & Surface Piercing: https://thetattoohouse.com.au/services/dermal-piercing/
+- Jewellery Styling & Downsizing: https://thetattoohouse.com.au/services/piercing-jewellery/
 
 ## Editorial Blog Articles
-- Preparing for Your First Tattoo in Bundaberg QLD: https://thetattoohouse.com.au/blog/preparing-for-your-first-tattoo-bundaberg/
+- Preparing for Your First Tattoo in Bundaberg QLD: https://thetattoohouse.com.au/blog/best-place-to-get-first-tattoo-bundaberg/
 - Mobile Tattoo Artist Services Australia-Wide: https://thetattoohouse.com.au/blog/mobile-tattoo-artist-services-australia-wide/
-- Tattoo & Piercing Aftercare Timeline (Days 1–42): https://thetattoohouse.com.au/blog/tattoo-piercing-aftercare-timeline-days-1-to-42/
-- Fine-Line vs Black & Grey Realism: https://thetattoohouse.com.au/blog/fine-line-vs-black-grey-realism-choosing-style/
+- Tattoo & Piercing Aftercare Timeline (Days 1–42): https://thetattoohouse.com.au/blog/tattoo-healing-process-days-1-to-42/
+- Fine-Line vs Black & Grey Realism: https://thetattoohouse.com.au/blog/fine-line-realism-tattoo-or-black-and-grey/
+- Japanese Tattoo Designs: Dragons, Koi, Flowers and What They Mean: https://thetattoohouse.com.au/blog/japanese-tattoo-designs-meanings/
+- Types of Ear Piercings: Names, Placement, Healing and Prices: https://thetattoohouse.com.au/blog/types-of-ear-piercings/
+- Half Sleeve Tattoo Ideas: Themes, Layouts and How to Plan One: https://thetattoohouse.com.au/blog/half-sleeve-tattoo-ideas/
+- Helix Piercing Healing Time: Stages, Aftercare and Jewellery: https://thetattoohouse.com.au/blog/helix-piercing-healing-time/
+- Tattoo Cover Up Guide: What Can Be Hidden and How It Works: https://thetattoohouse.com.au/blog/tattoo-cover-up-guide/
+- Nose Stud or Ring? How to Choose the Right Shape and Size: https://thetattoohouse.com.au/blog/nose-stud-or-ring/
+- How Much Does a Sleeve Tattoo Cost? Australian Price Guide: https://thetattoohouse.com.au/blog/how-much-does-a-sleeve-tattoo-cost/
+- Rook Piercing or Daith? Placement, Pain and Healing Compared: https://thetattoohouse.com.au/blog/rook-piercing-vs-daith/
+- Small Design Tattoo Ideas: Simple Pieces That Stay Clear: https://thetattoohouse.com.au/blog/small-design-tattoo-ideas/
+- Septum and Nostril Piercing: Which One Suits You, or Both?: https://thetattoohouse.com.au/blog/septum-and-nostril-piercing/
+- Script Font Styles for Tattoos: How to Choose Lettering That Lasts: https://thetattoohouse.com.au/blog/script-font-styles-for-tattoos/
+- Outer Conch Piercing: Placement, Healing, Pain and Jewellery: https://thetattoohouse.com.au/blog/outer-conch-piercing-guide/
+- Realistic Tattoos: How to Plan Portraits, Animals and Fine Detail: https://thetattoohouse.com.au/blog/realistic-tattoos-guide/
+- Floating Belly Button Piercings: Who They Suit and How They Heal: https://thetattoohouse.com.au/blog/floating-belly-button-piercings/
+- Rose Colour Tattoo Meanings: Red, Black, Blue, Yellow and More: https://thetattoohouse.com.au/blog/rose-colour-tattoo-meanings/
+- Dermal Anchor Guide: How It Works, Healing, Risks and Removal: https://thetattoohouse.com.au/blog/dermal-anchor-piercing-guide/
+- Anime Tattoo Ideas: Characters, Panels, Colour and Placement: https://thetattoohouse.com.au/blog/anime-tattoo-ideas/
+- Geometric Tattoo Designs: Mandalas, Dotwork and Clean Lines: https://thetattoohouse.com.au/blog/geometric-tattoo-designs/
+- Neo Traditional Tattoos: Style, Colour, Subjects and Ideas: https://thetattoohouse.com.au/blog/neo-traditional-tattoos-guide/
+- Tattoo Numbing Cream: What to Know Before You Use It: https://thetattoohouse.com.au/blog/tattoo-numbing-cream-guide/
+- Japanese Dragon Tattoo Guide: Meaning, Colour and Placement: https://thetattoohouse.com.au/blog/japanese-dragon-tattoo-guide/
+- Labret Piercing Guide: Pain, Healing, Jewellery and Care: https://thetattoohouse.com.au/blog/labret-piercing-guide/
+- Hand Tattoos: Pain, Fading, Design Ideas and What to Know: https://thetattoohouse.com.au/blog/hand-tattoos-guide/
+- Tongue Piercing Guide: Swelling, Healing, Food and Dental Care: https://thetattoohouse.com.au/blog/tongue-piercing-guide/
+- Tattoo Pain Scale Chart: Which Body Parts Hurt the Most?: https://thetattoohouse.com.au/blog/tattoo-pain-scale-chart/
+- Forward Helix Piercing Guide: Placement, Pain and Healing: https://thetattoohouse.com.au/blog/forward-helix-piercing-guide/
+- The Meaning for Butterfly Tattoo Designs: Colour and Style: https://thetattoohouse.com.au/blog/meaning-for-butterfly-tattoo/
+- Sterile Saline Spray for Piercings: How to Use It Properly: https://thetattoohouse.com.au/blog/sterile-saline-spray-for-piercings/
+- Floral Design Tattoo Ideas: Flowers, Meanings and Placement: https://thetattoohouse.com.au/blog/floral-design-tattoo-ideas/
+- Mens Ear Piercings: Placement, Jewellery, Healing and Style: https://thetattoohouse.com.au/blog/mens-ear-piercings/
+- Forearm Sleeve Tattoo Guide: Ideas, Layout, Time and Cost: https://thetattoohouse.com.au/blog/forearm-sleeve-tattoo-guide/
+- Triple Helix Piercing: Spacing, Healing, Jewellery and Cost: https://thetattoohouse.com.au/blog/triple-helix-piercing-guide/
+- Traditional American Tattoo Guide: Symbols, Style and Prices: https://thetattoohouse.com.au/blog/traditional-american-tattoo-guide/
+- Daith Piercing for Migraines: What We Know and What We Don’t: https://thetattoohouse.com.au/blog/daith-piercing-for-migraines/
+- Animal Tattoo Meanings: Wolves, Big Cats, Birds and Pets: https://thetattoohouse.com.au/blog/animal-tattoo-meanings/
+- Industrial Bar Piercing: Fit, Pain, Healing and Jewellery: https://thetattoohouse.com.au/blog/industrial-bar-piercing-guide/
+- Child Name Tattoo Ideas: Lettering, Dates and Placement: https://thetattoohouse.com.au/blog/child-name-tattoo-ideas/
+- How Much Does a Small Tattoo Cost in Australia?: https://thetattoohouse.com.au/blog/how-much-does-a-small-tattoo-cost/
+- Tattoo Second Skin: How to Use, Remove and Replace It Safely: https://thetattoohouse.com.au/blog/tattoo-second-skin-guide/
+- Walk in Tattoo or Appointment: Which Is Right for You?: https://thetattoohouse.com.au/blog/walk-in-tattoo-or-appointment/

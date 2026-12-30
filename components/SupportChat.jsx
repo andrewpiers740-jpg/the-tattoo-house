@@ -53,7 +53,7 @@ function Icon({ name, size = 16 }) {
   );
 }
 
-export default function SupportChat({ siteName, phoneDigits, phoneDisplay, emailEncoded, tawk, quick }) {
+export default function SupportChat({ siteName, phoneDigits, waHref, phoneDisplay, emailEncoded, tawk, quick }) {
   const pathname = usePathname();
   const isAdmin = Boolean(pathname?.startsWith('/admin'));
   const [open, setOpen] = useState(false);
@@ -135,7 +135,7 @@ export default function SupportChat({ siteName, phoneDigits, phoneDisplay, email
 
   if (isAdmin) return null;
 
-  const wa = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(`Hi ${siteName}, I have a question.`)}`;
+  const wa = waHref;
   const email = emailEncoded.replace(/&#64;/g, '@').replace(/&#46;/g, '.');
   const openTawk = () => {
     try {
