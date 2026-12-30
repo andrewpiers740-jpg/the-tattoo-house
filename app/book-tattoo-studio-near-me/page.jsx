@@ -169,6 +169,13 @@ function BookingFormContent({ initialParams }) {
   const [submitError, setSubmitError] = useState('');
   const [successBooking, setSuccessBooking] = useState(null);
 
+  // The form is much taller than the confirmation, so bring the confirmation into view
+  useEffect(() => {
+    if (!successBooking) return;
+    document.getElementById('booking-form')?.scrollIntoView({ block: 'start' });
+    document.getElementById('booking-confirmed')?.focus({ preventScroll: true });
+  }, [successBooking]);
+
   // Revoke any active preview object URL on unmount
   useEffect(() => {
     return () => {
@@ -446,11 +453,11 @@ function BookingFormContent({ initialParams }) {
       </div>
 
       {/* Two-Column Booking Grid */}
-      <div id="booking-form" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="booking-form" className="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {successBooking ? (
           <div className="max-w-xl mx-auto bg-[#12141A] border border-[#F5C542]/40 rounded-2xl p-10 text-center space-y-6 shadow-2xl">
             <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
-            <h2 className="text-2xl font-bold text-[#F5C542] uppercase font-serif">{voucherAmount ? 'Gift Voucher Request Received!' : 'Appointment Request Received!'}</h2>
+            <h2 id="booking-confirmed" tabIndex={-1} className="text-2xl font-bold text-[#F5C542] uppercase font-serif outline-none">{voucherAmount ? 'Gift Voucher Request Received!' : 'Appointment Request Received!'}</h2>
             <p className="text-sm text-zinc-300">Reference: <span className="font-mono font-bold text-white">{successBooking.id}</span></p>
             <p className="text-xs text-[#9CA3AF] leading-relaxed">
               We will review it within 24–48 hours and email {voucherAmount ? 'payment details for your voucher' : `payment details for your $${SITE.bookingDeposit} AUD deposit`} to <span className="text-white">{successBooking.email}</span>.
